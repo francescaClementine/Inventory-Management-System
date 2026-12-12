@@ -1,7 +1,6 @@
 # Inventory App
 
 Mobile-first inventory management web app built with SvelteKit, Tailwind CSS, shadcn-svelte, and Supabase, configured for Vercel deployment.
-# Local Setup
 1. Install dependencies:
    ```bash
    npm install

@@ -60,7 +60,7 @@
 						Current stock
 					</span>
 					<span
-						class="text-base font-bold {Number(selectedProduct.current_stock) <=
+						class="text-base font-bold tabular-nums {Number(selectedProduct.current_stock) <=
 						Number(selectedProduct.low_stock_threshold)
 							? 'text-red-600'
 							: 'text-neutral-900'}"
@@ -82,8 +82,12 @@
 		<div class="relative">
 			<input
 				type="search"
+				aria-label="Search product by name or SKU"
 				bind:value={query}
 				onfocus={() => (dropdownOpen = true)}
+				onkeydown={(e) => {
+					if (e.key === 'Escape') dropdownOpen = false;
+				}}
 				placeholder="Search product by name or SKU..."
 				autocomplete="off"
 				class="min-h-[48px] w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-900 focus:border-neutral-900 focus:outline-none"
@@ -111,7 +115,7 @@
 											<p class="font-mono text-xs text-neutral-500">{product.sku}</p>
 										</div>
 										<span
-											class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold {Number(
+											class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums {Number(
 												product.current_stock
 											) <= Number(product.low_stock_threshold)
 												? 'bg-red-100 text-red-700'

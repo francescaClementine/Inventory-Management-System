@@ -159,12 +159,22 @@
 				<span>Show archived</span>
 			</label>
 
-			<button
-				type="submit"
-				class="rounded-lg border border-neutral-300 bg-neutral-100 px-3.5 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-200"
-			>
-				Search
-			</button>
+			<div class="flex items-center gap-2">
+				<button
+					type="submit"
+					class="min-h-[40px] rounded-lg border border-neutral-300 bg-neutral-100 px-3.5 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-200"
+				>
+					Search
+				</button>
+				{#if hasActiveFilters}
+					<a
+						href="/products"
+						class="inline-flex min-h-[40px] items-center rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-50"
+					>
+						Reset
+					</a>
+				{/if}
+			</div>
 		</div>
 	</form>
 
@@ -433,20 +443,20 @@
 		<!-- Pagination -->
 		{#if data.totalPages > 1}
 			<div class="flex items-center justify-between border-t border-neutral-200 pt-4 text-sm">
-				<span class="text-neutral-500">
+				<span class="text-neutral-500 tabular-nums">
 					Page {data.page} of {data.totalPages}
 				</span>
 				<div class="flex gap-2">
 					{#if data.page > 1}
 						<a
 							href={buildUrl({ page: data.page - 1 })}
-							class="rounded-lg border border-neutral-300 bg-white px-3 py-1.5 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
 						>
 							Previous
 						</a>
 					{:else}
 						<span
-							class="cursor-not-allowed rounded-lg border border-neutral-200 bg-neutral-100 px-3 py-1.5 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
 						>
 							Previous
 						</span>
@@ -455,13 +465,13 @@
 					{#if data.page < data.totalPages}
 						<a
 							href={buildUrl({ page: data.page + 1 })}
-							class="rounded-lg border border-neutral-300 bg-white px-3 py-1.5 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
 						>
 							Next
 						</a>
 					{:else}
 						<span
-							class="cursor-not-allowed rounded-lg border border-neutral-200 bg-neutral-100 px-3 py-1.5 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
 						>
 							Next
 						</span>

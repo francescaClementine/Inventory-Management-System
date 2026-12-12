@@ -70,7 +70,7 @@
 			<div>
 				<h2 class="text-base font-semibold text-neutral-900">Reset demo data</h2>
 				<p class="mt-0.5 text-sm text-neutral-600">
-					Wipes current products, categories, and movements and restores the 50-item hardware shop
+					Wipes current products, categories, and movements and restores the 48-item hardware shop
 					dataset with 2 months of movement history and low-stock alerts.
 				</p>
 			</div>

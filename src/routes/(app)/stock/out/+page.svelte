@@ -58,7 +58,19 @@
 		</a>
 	</div>
 
-	<form
+	{#if data.products.length === 0}
+		<div class="rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+			<p class="text-base font-semibold text-neutral-900">No active products available</p>
+			<p class="mt-1 text-sm text-neutral-500">Add or restore a product before recording Stock Out.</p>
+			<a
+				href="/products"
+				class="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
+			>
+				Go to Products
+			</a>
+		</div>
+	{:else}
+		<form
 		method="POST"
 		use:enhance={() => {
 			submitting = true;
@@ -142,7 +154,17 @@
 			</div>
 		</div>
 
-		{#if exceedsStock && selectedProduct}
+		{#if selectedProduct && Number(selectedProduct.current_stock) <= 0}
+			<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+				<span>This item is out of stock. Record a Stock In first.</span>
+				<a
+					href="/stock/in?product={selectedProduct.id}"
+					class="rounded-lg bg-emerald-700 px-2.5 py-1.5 font-semibold text-white hover:bg-emerald-800"
+				>
+					+ Stock In
+				</a>
+			</div>
+		{:else if exceedsStock && selectedProduct}
 			<p class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
 				Insufficient stock: only {selectedProduct.current_stock} {selectedProduct.unit} available.
 			</p>
@@ -190,12 +212,13 @@
 
 		<button
 			type="submit"
-			disabled={submitting || !selectedId || exceedsStock}
+			disabled={submitting || !selectedId || exceedsStock || (selectedProduct ? Number(selectedProduct.current_stock) <= 0 : false)}
 			class="sticky bottom-3 z-20 min-h-[54px] w-full rounded-xl bg-red-700 px-5 py-3.5 text-base font-semibold text-white shadow-md transition-colors hover:bg-red-800 active:bg-red-900 disabled:cursor-not-allowed disabled:opacity-50 sm:static sm:shadow-xs"
 		>
 			{submitting ? 'Recording Stock Out...' : 'Record Stock Out'}
 		</button>
 	</form>
+	{/if}
 </div>
 
 <Toast bind:message={toastMessage} />

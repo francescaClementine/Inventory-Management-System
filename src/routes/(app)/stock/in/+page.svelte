@@ -60,7 +60,19 @@
 		</a>
 	</div>
 
-	<form
+	{#if data.products.length === 0}
+		<div class="rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+			<p class="text-base font-semibold text-neutral-900">No active products available</p>
+			<p class="mt-1 text-sm text-neutral-500">Add or restore a product before recording Stock In.</p>
+			<a
+				href="/products"
+				class="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
+			>
+				Go to Products
+			</a>
+		</div>
+	{:else}
+		<form
 		method="POST"
 		use:enhance={() => {
 			submitting = true;
@@ -187,6 +199,7 @@
 			{submitting ? 'Recording Stock In...' : 'Record Stock In'}
 		</button>
 	</form>
+	{/if}
 </div>
 
 <Toast bind:message={toastMessage} />

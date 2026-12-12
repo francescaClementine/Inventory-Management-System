@@ -66,13 +66,13 @@
 				type="text"
 				required
 				value={form?.createName ?? ''}
-				placeholder="e.g. Produce, Dairy, Dry Goods"
-				class="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+				placeholder="e.g. Fasteners, Plumbing, Electrical"
+				class="min-h-[44px] flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
 			/>
 			<button
 				type="submit"
 				disabled={creating}
-				class="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-60"
+				class="min-h-[44px] rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-60"
 			>
 				{creating ? 'Adding...' : 'Add category'}
 			</button>
@@ -121,20 +121,20 @@
 								type="text"
 								required
 								bind:value={editingName}
-								class="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+								class="min-h-[44px] flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
 							/>
 							<div class="flex gap-2">
 								<button
 									type="submit"
 									disabled={savingId === category.id}
-									class="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-60"
+									class="min-h-[44px] rounded-lg bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-60"
 								>
 									{savingId === category.id ? 'Saving...' : 'Save'}
 								</button>
 								<button
 									type="button"
 									onclick={cancelEdit}
-									class="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+									class="min-h-[44px] rounded-lg border border-neutral-300 px-3.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
 								>
 									Cancel
 								</button>
@@ -152,7 +152,7 @@
 							<button
 								type="button"
 								onclick={() => startEdit(category)}
-								class="rounded-md border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+								class="min-h-[44px] rounded-lg border border-neutral-300 px-3.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
 							>
 								Rename
 							</button>
@@ -175,7 +175,7 @@
 									title={category.productCount > 0
 										? 'Cannot delete category while products use it'
 										: 'Delete category'}
-									class="rounded-md border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+									class="min-h-[44px] rounded-lg border border-red-200 px-3.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
 								>
 									{deletingId === category.id ? 'Deleting...' : 'Delete'}
 								</button>

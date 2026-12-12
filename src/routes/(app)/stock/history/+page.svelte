@@ -175,8 +175,10 @@
 	</form>
 
 	{#if isLoading}
-		<div class="rounded-xl border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
-			Loading movement history...
+		<div class="space-y-3">
+			{#each [1, 2, 3] as idx (idx)}
+				<div class="h-20 animate-pulse rounded-xl border border-neutral-200 bg-white"></div>
+			{/each}
 		</div>
 	{:else if data.movements.length === 0}
 		<div class="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
@@ -288,18 +290,18 @@
 
 		{#if data.totalPages > 1}
 			<div class="flex items-center justify-between border-t border-neutral-200 pt-4 text-sm">
-				<span class="text-neutral-500">Page {data.page} of {data.totalPages}</span>
+				<span class="text-neutral-500 tabular-nums">Page {data.page} of {data.totalPages}</span>
 				<div class="flex gap-2">
 					{#if data.page > 1}
 						<a
 							href={buildUrl(data.page - 1)}
-							class="min-h-[40px] rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
 						>
 							Previous
 						</a>
 					{:else}
 						<span
-							class="min-h-[40px] cursor-not-allowed rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
 						>
 							Previous
 						</span>
@@ -308,13 +310,13 @@
 					{#if data.page < data.totalPages}
 						<a
 							href={buildUrl(data.page + 1)}
-							class="min-h-[40px] rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
 						>
 							Next
 						</a>
 					{:else}
 						<span
-							class="min-h-[40px] cursor-not-allowed rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
 						>
 							Next
 						</span>

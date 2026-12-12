@@ -77,7 +77,7 @@
 		goto(buildReportUrl(), { keepFocus: true });
 	}
 
-	function applyPreset(preset: 'today' | '7d' | '30d' | 'month') {
+	function presetDates(preset: 'today' | '7d' | '30d' | 'month'): { from: string; to: string } {
 		const now = new Date();
 		const y = now.getUTCFullYear();
 		const m = now.getUTCMonth();
@@ -95,14 +95,23 @@
 			fromObj = new Date(Date.UTC(y, m, d - 29));
 		}
 
-		const fromStr = fromObj.toISOString().slice(0, 10);
-		fromDate = fromStr;
-		toDate = toStr;
-		goto(buildReportUrl({ tab: 'movements', from: fromStr, to: toStr }), { keepFocus: true });
+		return { from: fromObj.toISOString().slice(0, 10), to: toStr };
+	}
+
+	function isPresetActive(preset: 'today' | '7d' | '30d' | 'month'): boolean {
+		const range = presetDates(preset);
+		return fromDate === range.from && toDate === range.to;
+	}
+
+	function applyPreset(preset: 'today' | '7d' | '30d' | 'month') {
+		const range = presetDates(preset);
+		fromDate = range.from;
+		toDate = range.to;
+		goto(buildReportUrl({ tab: 'movements', from: range.from, to: range.to }), { keepFocus: true });
 	}
 
 	function formatMoney(val: number): string {
-		return Number(val).toLocaleString(undefined, {
+		return Number(val).toLocaleString('en-IN', {
 			minimumFractionDigits: 2,
 			maximumFractionDigits: 2
 		});
@@ -164,8 +173,9 @@
 	<div class="flex flex-wrap gap-2 print:hidden">
 		<a
 			href={buildReportUrl({ tab: 'current-stock' })}
-			class="rounded-lg px-4 py-2 text-sm font-medium transition-colors {data.filters.tab ===
-			'current-stock'
+			aria-current={data.filters.tab === 'current-stock' ? 'page' : undefined}
+			class="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors {data
+				.filters.tab === 'current-stock'
 				? 'bg-neutral-900 text-white'
 				: 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'}"
 		>
@@ -173,8 +183,9 @@
 		</a>
 		<a
 			href={buildReportUrl({ tab: 'low-stock' })}
-			class="rounded-lg px-4 py-2 text-sm font-medium transition-colors {data.filters.tab ===
-			'low-stock'
+			aria-current={data.filters.tab === 'low-stock' ? 'page' : undefined}
+			class="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors {data
+				.filters.tab === 'low-stock'
 				? 'bg-neutral-900 text-white'
 				: 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'}"
 		>
@@ -182,8 +193,9 @@
 		</a>
 		<a
 			href={buildReportUrl({ tab: 'movements' })}
-			class="rounded-lg px-4 py-2 text-sm font-medium transition-colors {data.filters.tab ===
-			'movements'
+			aria-current={data.filters.tab === 'movements' ? 'page' : undefined}
+			class="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors {data
+				.filters.tab === 'movements'
 				? 'bg-neutral-900 text-white'
 				: 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'}"
 		>
@@ -221,34 +233,19 @@
 		>
 			<div class="flex flex-wrap items-center gap-2">
 				<span class="text-xs font-medium text-neutral-500">Presets:</span>
-				<button
-					type="button"
-					onclick={() => applyPreset('today')}
-					class="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
-				>
-					Today
-				</button>
-				<button
-					type="button"
-					onclick={() => applyPreset('7d')}
-					class="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
-				>
-					7 days
-				</button>
-				<button
-					type="button"
-					onclick={() => applyPreset('30d')}
-					class="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
-				>
-					30 days
-				</button>
-				<button
-					type="button"
-					onclick={() => applyPreset('month')}
-					class="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
-				>
-					This month
-				</button>
+				{#each [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days'], ['month', 'This month']] as [key, label] (key)}
+					<button
+						type="button"
+						onclick={() => applyPreset(key as 'today' | '7d' | '30d' | 'month')}
+						class="min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors {isPresetActive(
+							key as 'today' | '7d' | '30d' | 'month'
+						)
+							? 'border-neutral-900 bg-neutral-900 text-white'
+							: 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100'}"
+					>
+						{label}
+					</button>
+				{/each}
 			</div>
 
 			<div class="grid gap-3 sm:grid-cols-12 sm:items-end">

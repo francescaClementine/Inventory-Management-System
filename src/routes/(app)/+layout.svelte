@@ -14,6 +14,12 @@
 </script>
 
 <div class="min-h-screen overflow-x-hidden bg-neutral-50 text-neutral-900">
+	<a
+		href="#main-content"
+		class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-neutral-900 focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+	>
+		Skip to main content
+	</a>
 	{#if navigating.to}
 		<div class="fixed inset-x-0 top-0 z-50 h-1 animate-pulse bg-neutral-900"></div>
 	{/if}
@@ -139,7 +145,7 @@
 		</div>
 	</header>
 
-	<main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+	<main id="main-content" class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
 		{@render children()}
 	</main>
 </div>

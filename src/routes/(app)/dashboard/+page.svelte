@@ -138,7 +138,7 @@
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			<div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs">
 				<p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Total products</p>
-				<p class="mt-2 text-3xl font-bold tracking-tight text-neutral-900">
+				<p class="mt-2 text-3xl font-bold tracking-tight text-neutral-900 tabular-nums">
 					{data.summary.total_products}
 				</p>
 				<p class="mt-1 text-xs text-neutral-500">Active catalog items</p>
@@ -148,7 +148,7 @@
 				<p class="text-xs font-medium uppercase tracking-wide text-neutral-500">
 					Total stock value
 				</p>
-				<p class="mt-2 text-3xl font-bold tracking-tight text-neutral-900">
+				<p class="mt-2 text-3xl font-bold tracking-tight text-neutral-900 tabular-nums">
 					₹{formatMoney(data.summary.total_stock_value)}
 				</p>
 				<p class="mt-1 text-xs text-neutral-500">At cost price</p>
@@ -161,7 +161,7 @@
 			>
 				<p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Low-stock items</p>
 				<p
-					class="mt-2 text-3xl font-bold tracking-tight {data.summary.low_stock_count > 0
+					class="mt-2 text-3xl font-bold tracking-tight tabular-nums {data.summary.low_stock_count > 0
 						? 'text-red-700'
 						: 'text-neutral-900'}"
 				>
@@ -172,7 +172,7 @@
 
 			<div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs">
 				<p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Today's stock out</p>
-				<p class="mt-2 text-3xl font-bold tracking-tight text-neutral-900">
+				<p class="mt-2 text-3xl font-bold tracking-tight text-neutral-900 tabular-nums">
 					{data.summary.today_stock_out}
 				</p>
 				<p class="mt-1 text-xs text-neutral-500">Total units issued today</p>

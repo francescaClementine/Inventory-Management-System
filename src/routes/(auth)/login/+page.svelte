@@ -18,6 +18,7 @@
 	let email = $state('');
 	let password = $state('');
 	let submitting = $state(false);
+	let filledRole = $state<'admin' | 'staff' | null>(null);
 
 	$effect(() => {
 		if (form?.email && !email) {
@@ -25,9 +26,10 @@
 		}
 	});
 
-	function fillDemo(targetEmail: string) {
+	function fillDemo(targetEmail: string, role: 'admin' | 'staff') {
 		email = targetEmail;
 		password = data.demo.password;
+		filledRole = role;
 	}
 </script>
 
@@ -112,8 +114,11 @@
 			<div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
 				<button
 					type="button"
-					onclick={() => fillDemo(data.demo.adminEmail)}
-					class="flex min-h-[46px] flex-col items-start justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-left transition-colors hover:border-neutral-400 hover:bg-neutral-100"
+					onclick={() => fillDemo(data.demo.adminEmail, 'admin')}
+					class="flex min-h-[48px] flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left transition-colors {filledRole ===
+					'admin'
+						? 'border-neutral-900 bg-neutral-100'
+						: 'border-neutral-200 bg-neutral-50 hover:border-neutral-400 hover:bg-neutral-100'}"
 				>
 					<span class="text-xs font-semibold text-neutral-900">Use Admin Demo</span>
 					<span class="font-mono text-[11px] text-neutral-500">{data.demo.adminEmail}</span>
@@ -121,13 +126,21 @@
 
 				<button
 					type="button"
-					onclick={() => fillDemo(data.demo.staffEmail)}
-					class="flex min-h-[46px] flex-col items-start justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-left transition-colors hover:border-neutral-400 hover:bg-neutral-100"
+					onclick={() => fillDemo(data.demo.staffEmail, 'staff')}
+					class="flex min-h-[48px] flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left transition-colors {filledRole ===
+					'staff'
+						? 'border-neutral-900 bg-neutral-100'
+						: 'border-neutral-200 bg-neutral-50 hover:border-neutral-400 hover:bg-neutral-100'}"
 				>
 					<span class="text-xs font-semibold text-neutral-900">Use Staff Demo</span>
 					<span class="font-mono text-[11px] text-neutral-500">{data.demo.staffEmail}</span>
 				</button>
 			</div>
+			{#if filledRole}
+				<p class="mt-2.5 text-center text-xs font-medium text-emerald-700" role="status">
+					✓ {filledRole === 'admin' ? 'Admin' : 'Staff'} demo credentials filled — tap Sign in above.
+				</p>
+			{/if}
 		</div>
 	</div>
 </main>

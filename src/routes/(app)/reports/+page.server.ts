@@ -12,13 +12,12 @@ import {
 export const load: PageServerLoad = async (event) => {
 	const { supabase, isAdmin } = await requireAuth(event);
 	const filters = parseReportFilters(event.url.searchParams);
-	const categories = await getCategories(supabase);
 
 	if (filters.tab === 'low-stock') {
 		const lowStockRows = await getLowStockReport(supabase);
 		return {
 			filters,
-			categories,
+			categories: [],
 			isAdmin,
 			lowStockRows,
 			currentStock: null,
@@ -28,7 +27,8 @@ export const load: PageServerLoad = async (event) => {
 	}
 
 	if (filters.tab === 'movements') {
-		const [movementsReport, topMoving] = await Promise.all([
+		const [categories, movementsReport, topMoving] = await Promise.all([
+			getCategories(supabase),
 			getMovementsReport(supabase, filters),
 			getTopMovingItems(supabase, filters)
 		]);
@@ -43,7 +43,10 @@ export const load: PageServerLoad = async (event) => {
 		};
 	}
 
-	const currentStock = await getCurrentStockReport(supabase, isAdmin, filters.category);
+	const [categories, currentStock] = await Promise.all([
+		getCategories(supabase),
+		getCurrentStockReport(supabase, isAdmin, filters.category)
+	]);
 	return {
 		filters,
 		categories,

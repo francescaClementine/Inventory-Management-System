@@ -103,19 +103,12 @@ function createRng(seed: number) {
 
 async function ensureDemoUser(
 	adminClient: SupabaseClient,
+	existingUsers: Array<{ id: string; email?: string }>,
 	email: string,
 	fullName: string,
 	role: 'admin' | 'staff'
 ): Promise<string> {
-	const { data: listed, error: listErr } = await adminClient.auth.admin.listUsers({
-		page: 1,
-		perPage: 200
-	});
-	if (listErr) {
-		throw new Error(`Failed to list auth users: ${listErr.message}`);
-	}
-
-	const existing = listed.users.find((u) => u.email?.toLowerCase() === email.toLowerCase());
+	const existing = existingUsers.find((u) => u.email?.toLowerCase() === email.toLowerCase());
 	let userId: string;
 
 	if (existing) {
@@ -169,18 +162,18 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 	movements: number;
 	lowStockCount: number;
 }> {
-	const adminId = await ensureDemoUser(
-		adminClient,
-		DEMO_ADMIN_EMAIL,
-		'Aarav Mehta (Owner)',
-		'admin'
-	);
-	const staffId = await ensureDemoUser(
-		adminClient,
-		DEMO_STAFF_EMAIL,
-		'Priya Nair (Staff)',
-		'staff'
-	);
+	const { data: listed, error: listErr } = await adminClient.auth.admin.listUsers({
+		page: 1,
+		perPage: 200
+	});
+	if (listErr) {
+		throw new Error(`Failed to list auth users: ${listErr.message}`);
+	}
+
+	const [adminId, staffId] = await Promise.all([
+		ensureDemoUser(adminClient, listed.users, DEMO_ADMIN_EMAIL, 'Aarav Mehta (Owner)', 'admin'),
+		ensureDemoUser(adminClient, listed.users, DEMO_STAFF_EMAIL, 'Priya Nair (Staff)', 'staff')
+	]);
 
 	// Idempotent wipe: movements -> products -> categories
 	const { error: delMovErr } = await adminClient

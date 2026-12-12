@@ -28,15 +28,24 @@ function isProtectedPath(pathname: string): boolean {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
+	const { pathname } = event.url;
+	const needsAuthCheck =
+		pathname === '/' || pathname === '/login' || pathname === '/logout' || isProtectedPath(pathname);
+
 	const supabase = createSupabaseServerClient(event.cookies);
 	event.locals.supabase = supabase;
+	event.locals.user = null;
+	event.locals.profile = null;
+
+	if (!needsAuthCheck) {
+		return resolve(event);
+	}
 
 	const {
 		data: { user }
 	} = await supabase.auth.getUser();
 
 	event.locals.user = user ?? null;
-	event.locals.profile = null;
 
 	if (user) {
 		const { data: profile } = await supabase
@@ -53,8 +62,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 			full_name: profile?.full_name ?? null
 		};
 	}
-
-	const { pathname } = event.url;
 
 	if (pathname === '/login' && event.locals.user) {
 		redirect(303, '/dashboard');

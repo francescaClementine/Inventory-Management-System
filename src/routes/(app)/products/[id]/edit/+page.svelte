@@ -12,12 +12,15 @@
 </script>
 
 <div class="mx-auto max-w-2xl space-y-4">
-	<div class="flex items-center justify-between">
+	<div class="flex items-center justify-between gap-2">
 		<div>
-			<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Edit product</h1>
-			<p class="text-sm text-neutral-500">{data.product.name}</p>
+			<h1 class="text-2xl font-bold tracking-tight text-navy">Edit product</h1>
+			<p class="text-sm text-ink-muted">{data.product.name}</p>
 		</div>
-		<a href="/products" class="text-sm font-medium text-neutral-600 hover:text-neutral-900">
+		<a
+			href="/products"
+			class="inline-flex min-h-[40px] items-center rounded-lg border border-border-input bg-surface px-3 py-1.5 text-sm font-medium text-navy hover:bg-cream-dark"
+		>
 			← Back to products
 		</a>
 	</div>

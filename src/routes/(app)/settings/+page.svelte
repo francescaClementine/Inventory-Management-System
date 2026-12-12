@@ -40,36 +40,36 @@
 
 <div class="mx-auto max-w-2xl space-y-6">
 	<div>
-		<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Settings</h1>
-		<p class="text-sm text-neutral-500">Admin configuration and demo management.</p>
+		<h1 class="text-2xl font-bold tracking-tight text-navy">Settings</h1>
+		<p class="text-sm text-ink-muted">Admin configuration and demo management.</p>
 	</div>
 
 	{#if errorMessage}
-		<div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+		<div class="rounded-xl border border-terracotta/40 bg-terracotta-tint px-4 py-3 text-sm text-terracotta-ink">
 			{errorMessage}
 		</div>
 	{/if}
 
-	<section class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
+	<section class="rounded-2xl border border-border-warm bg-surface p-5 shadow-xs">
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<div>
-				<h2 class="text-base font-semibold text-neutral-900">Product categories</h2>
-				<p class="text-sm text-neutral-500">Add, rename, or remove hardware categories.</p>
+				<h2 class="text-base font-semibold text-navy">Product categories</h2>
+				<p class="text-sm text-ink-muted">Add, rename, or remove hardware categories.</p>
 			</div>
 			<a
 				href="/settings/categories"
-				class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50"
+				class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border-input bg-surface px-4 py-2 text-sm font-medium text-navy hover:bg-cream-dark"
 			>
 				Manage categories
 			</a>
 		</div>
 	</section>
 
-	<section class="rounded-2xl border border-red-200 bg-white p-5 shadow-xs">
+	<section class="rounded-2xl border border-terracotta/40 bg-surface p-5 shadow-xs">
 		<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 			<div>
-				<h2 class="text-base font-semibold text-neutral-900">Reset demo data</h2>
-				<p class="mt-0.5 text-sm text-neutral-600">
+				<h2 class="text-base font-semibold text-ink">Reset demo data</h2>
+				<p class="mt-0.5 text-sm text-ink-muted">
 					Wipes current products, categories, and movements and restores the 48-item hardware shop
 					dataset with 2 months of movement history and low-stock alerts.
 				</p>
@@ -78,7 +78,7 @@
 				type="button"
 				disabled={resetting}
 				onclick={() => (dialogOpen = true)}
-				class="min-h-[44px] shrink-0 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+				class="min-h-[44px] shrink-0 rounded-xl bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface hover:bg-terracotta-hover disabled:opacity-60"
 			>
 				{resetting ? 'Resetting...' : 'Reset demo data'}
 			</button>

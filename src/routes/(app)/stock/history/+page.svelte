@@ -72,21 +72,21 @@
 <div class="space-y-5">
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 		<div>
-			<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Stock History</h1>
-			<p class="text-sm text-neutral-500">
+			<h1 class="text-2xl font-bold tracking-tight text-navy">Stock History</h1>
+			<p class="text-sm text-ink-muted tabular-nums">
 				{data.totalCount} {data.totalCount === 1 ? 'movement' : 'movements'} recorded
 			</p>
 		</div>
 		<div class="flex gap-2">
 			<a
 				href="/stock/in"
-				class="min-h-[44px] flex-1 rounded-xl bg-emerald-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-emerald-800 sm:flex-none"
+				class="min-h-[44px] flex-1 rounded-xl bg-sage px-4 py-2.5 text-center text-sm font-semibold text-surface hover:bg-sage-hover sm:flex-none"
 			>
 				+ Stock In
 			</a>
 			<a
 				href="/stock/out"
-				class="min-h-[44px] flex-1 rounded-xl bg-red-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-red-800 sm:flex-none"
+				class="min-h-[44px] flex-1 rounded-xl bg-terracotta px-4 py-2.5 text-center text-sm font-semibold text-surface hover:bg-terracotta-hover sm:flex-none"
 			>
 				- Stock Out
 			</a>
@@ -95,17 +95,17 @@
 
 	<form
 		onsubmit={applyFilters}
-		class="grid gap-3 rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs sm:grid-cols-12 sm:items-end"
+		class="grid gap-3 rounded-xl border border-border-warm bg-surface p-3.5 shadow-xs sm:grid-cols-12 sm:items-end"
 	>
 		<div class="sm:col-span-4">
-			<label for="filter-product" class="mb-1 block text-xs font-medium text-neutral-600">
+			<label for="filter-product" class="mb-1 block text-xs font-medium text-ink-muted">
 				Product
 			</label>
 			<select
 				id="filter-product"
 				bind:value={productFilter}
 				onchange={() => applyFilters()}
-				class="min-h-[44px] w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+				class="min-h-[44px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 			>
 				<option value="">All products</option>
 				{#each data.products as p (p.id)}
@@ -117,14 +117,14 @@
 		</div>
 
 		<div class="sm:col-span-2">
-			<label for="filter-type" class="mb-1 block text-xs font-medium text-neutral-600">
+			<label for="filter-type" class="mb-1 block text-xs font-medium text-ink-muted">
 				Type
 			</label>
 			<select
 				id="filter-type"
 				bind:value={typeFilter}
 				onchange={() => applyFilters()}
-				class="min-h-[44px] w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+				class="min-h-[44px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 			>
 				<option value="">All types</option>
 				<option value="in">Stock In</option>
@@ -133,40 +133,40 @@
 		</div>
 
 		<div class="sm:col-span-2">
-			<label for="filter-from" class="mb-1 block text-xs font-medium text-neutral-600">
+			<label for="filter-from" class="mb-1 block text-xs font-medium text-ink-muted">
 				From date
 			</label>
 			<input
 				id="filter-from"
 				type="date"
 				bind:value={fromDate}
-				class="min-h-[44px] w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+				class="min-h-[44px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 			/>
 		</div>
 
 		<div class="sm:col-span-2">
-			<label for="filter-to" class="mb-1 block text-xs font-medium text-neutral-600">
+			<label for="filter-to" class="mb-1 block text-xs font-medium text-ink-muted">
 				To date
 			</label>
 			<input
 				id="filter-to"
 				type="date"
 				bind:value={toDate}
-				class="min-h-[44px] w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+				class="min-h-[44px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 			/>
 		</div>
 
 		<div class="flex gap-2 sm:col-span-2">
 			<button
 				type="submit"
-				class="min-h-[44px] flex-1 rounded-lg bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-neutral-800"
+				class="min-h-[44px] flex-1 rounded-lg bg-navy px-3.5 py-2 text-sm font-medium text-surface hover:bg-navy-hover"
 			>
 				Filter
 			</button>
 			{#if hasActiveFilters}
 				<a
 					href="/stock/history"
-					class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-neutral-300 px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
+					class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border-input bg-surface px-3 py-2 text-sm font-medium text-ink-muted hover:bg-cream-dark hover:text-ink"
 				>
 					Reset
 				</a>
@@ -177,15 +177,15 @@
 	{#if isLoading}
 		<div class="space-y-3">
 			{#each [1, 2, 3] as idx (idx)}
-				<div class="h-20 animate-pulse rounded-xl border border-neutral-200 bg-white"></div>
+				<div class="h-20 animate-pulse rounded-xl border border-border-warm bg-surface"></div>
 			{/each}
 		</div>
 	{:else if data.movements.length === 0}
-		<div class="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
-			<p class="text-base font-medium text-neutral-900">
+		<div class="rounded-xl border border-dashed border-border-input bg-surface p-10 text-center">
+			<p class="text-base font-medium text-ink">
 				{hasActiveFilters ? 'No movements match your filters' : 'No stock movements yet'}
 			</p>
-			<p class="mt-1 text-sm text-neutral-500">
+			<p class="mt-1 text-sm text-ink-muted">
 				{hasActiveFilters
 					? 'Try clearing your filters or expanding the date range.'
 					: 'Record a Stock In or Stock Out to start the audit trail.'}
@@ -193,9 +193,9 @@
 		</div>
 	{:else}
 		<!-- Desktop table -->
-		<div class="hidden overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs md:block">
-			<table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-				<thead class="bg-neutral-50 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+		<div class="hidden overflow-x-auto rounded-xl border border-border-warm bg-surface shadow-xs md:block">
+			<table class="min-w-full divide-y divide-border-warm text-left text-sm">
+				<thead class="bg-cream text-xs font-semibold uppercase tracking-wide text-ink-muted">
 					<tr>
 						<th class="px-4 py-3">Date</th>
 						<th class="px-4 py-3">Product</th>
@@ -206,37 +206,37 @@
 						<th class="px-4 py-3">By</th>
 					</tr>
 				</thead>
-				<tbody class="divide-y divide-neutral-100">
+				<tbody class="divide-y divide-border-warm/70">
 					{#each data.movements as m (m.id)}
-						<tr class="hover:bg-neutral-50/50">
-							<td class="px-4 py-3 whitespace-nowrap text-xs text-neutral-500">
+						<tr class="hover:bg-cream/40">
+							<td class="px-4 py-3 whitespace-nowrap text-xs text-ink-muted tabular-nums">
 								{formatDateTime(m.created_at)}
 							</td>
 							<td class="px-4 py-3">
-								<div class="font-medium text-neutral-900">{m.product?.name ?? 'Unknown'}</div>
-								<div class="font-mono text-xs text-neutral-500">{m.product?.sku ?? ''}</div>
+								<div class="font-medium text-ink">{m.product?.name ?? 'Unknown'}</div>
+								<div class="font-mono text-xs text-ink-muted">{m.product?.sku ?? ''}</div>
 							</td>
 							<td class="px-4 py-3">
 								<span
 									class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase {m.type ===
 									'in'
-										? 'bg-emerald-100 text-emerald-800'
-										: 'bg-red-100 text-red-800'}"
+										? 'bg-sage-tint text-sage-ink'
+										: 'bg-terracotta-tint text-terracotta-ink'}"
 								>
 									{m.type}
 								</span>
 							</td>
 							<td
-								class="px-4 py-3 text-right font-semibold whitespace-nowrap {m.type === 'in'
-									? 'text-emerald-700'
-									: 'text-red-700'}"
+								class="px-4 py-3 text-right font-semibold whitespace-nowrap tabular-nums {m.type === 'in'
+									? 'text-sage-ink'
+									: 'text-terracotta-ink'}"
 							>
 								{m.type === 'in' ? '+' : '-'}{m.quantity} {m.product?.unit ?? ''}
 							</td>
-							<td class="px-4 py-3 capitalize text-neutral-700">{m.reason}</td>
-							<td class="px-4 py-3 text-xs text-neutral-600">
+							<td class="px-4 py-3 capitalize text-ink">{m.reason}</td>
+							<td class="px-4 py-3 text-xs text-ink-muted">
 								{#if m.supplier}
-									<span class="font-medium text-neutral-800">{m.supplier}</span>
+									<span class="font-medium text-ink">{m.supplier}</span>
 									{#if m.note}
 										· {m.note}
 									{/if}
@@ -244,7 +244,7 @@
 									{m.note ?? '—'}
 								{/if}
 							</td>
-							<td class="px-4 py-3 text-xs font-medium text-neutral-700">
+							<td class="px-4 py-3 text-xs font-medium text-ink">
 								{actorLabel(m)}
 							</td>
 						</tr>
@@ -256,31 +256,31 @@
 		<!-- Mobile cards -->
 		<div class="space-y-3 md:hidden">
 			{#each data.movements as m (m.id)}
-				<div class="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+				<div class="rounded-xl border border-border-warm bg-surface p-4 shadow-xs">
 					<div class="flex items-start justify-between gap-2">
 						<div>
-							<p class="font-semibold text-neutral-900">{m.product?.name ?? 'Unknown'}</p>
-							<p class="font-mono text-xs text-neutral-500">{m.product?.sku ?? ''}</p>
+							<p class="font-semibold text-ink">{m.product?.name ?? 'Unknown'}</p>
+							<p class="font-mono text-xs text-ink-muted">{m.product?.sku ?? ''}</p>
 						</div>
 						<span
-							class="rounded-full px-2.5 py-1 text-xs font-bold {m.type === 'in'
-								? 'bg-emerald-100 text-emerald-800'
-								: 'bg-red-100 text-red-800'}"
+							class="rounded-full px-2.5 py-1 text-xs font-bold tabular-nums {m.type === 'in'
+								? 'bg-sage-tint text-sage-ink'
+								: 'bg-terracotta-tint text-terracotta-ink'}"
 						>
 							{m.type === 'in' ? '+' : '-'}{m.quantity} {m.product?.unit ?? ''}
 						</span>
 					</div>
 
-					<div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
-						<span class="rounded bg-neutral-100 px-2 py-0.5 font-medium capitalize text-neutral-800">
+					<div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+						<span class="rounded bg-steel-tint px-2 py-0.5 font-medium capitalize text-steel-ink">
 							{m.reason}
 						</span>
-						<span>by <strong class="text-neutral-800">{actorLabel(m)}</strong></span>
+						<span>by <strong class="text-ink">{actorLabel(m)}</strong></span>
 						<span>· {formatDateTime(m.created_at)}</span>
 					</div>
 
 					{#if m.supplier || m.note}
-						<p class="mt-2 border-t border-neutral-100 pt-2 text-xs text-neutral-600">
+						<p class="mt-2 border-t border-border-warm pt-2 text-xs text-ink-muted">
 							{m.supplier ? `${m.supplier}${m.note ? ` · ${m.note}` : ''}` : m.note}
 						</p>
 					{/if}
@@ -289,19 +289,19 @@
 		</div>
 
 		{#if data.totalPages > 1}
-			<div class="flex items-center justify-between border-t border-neutral-200 pt-4 text-sm">
-				<span class="text-neutral-500 tabular-nums">Page {data.page} of {data.totalPages}</span>
+			<div class="flex items-center justify-between border-t border-border-warm pt-4 text-sm">
+				<span class="text-ink-muted tabular-nums">Page {data.page} of {data.totalPages}</span>
 				<div class="flex gap-2">
 					{#if data.page > 1}
 						<a
 							href={buildUrl(data.page - 1)}
-							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-border-input bg-surface px-3.5 py-2 font-medium text-navy hover:bg-cream-dark"
 						>
 							Previous
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-500"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-border-warm bg-cream-dark/70 px-3.5 py-2 text-ink-muted/70"
 						>
 							Previous
 						</span>
@@ -310,13 +310,13 @@
 					{#if data.page < data.totalPages}
 						<a
 							href={buildUrl(data.page + 1)}
-							class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-border-input bg-surface px-3.5 py-2 font-medium text-navy hover:bg-cream-dark"
 						>
 							Next
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-500"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-border-warm bg-cream-dark/70 px-3.5 py-2 text-ink-muted/70"
 						>
 							Next
 						</span>

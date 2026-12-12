@@ -33,16 +33,16 @@
 	}
 </script>
 
-<main class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
+<main class="flex min-h-screen items-center justify-center bg-cream px-4 py-8">
 	<div class="w-full max-w-md space-y-5">
 		<div class="text-center">
 			<div
-				class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-lg font-extrabold text-amber-400 shadow-xs"
+				class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-lg font-extrabold text-mustard shadow-sm ring-2 ring-mustard/40"
 			>
 				IN
 			</div>
-			<h1 class="text-2xl font-bold tracking-tight text-slate-900">Hardware Inventory</h1>
-			<p class="mt-1 text-sm text-slate-600">Sign in to manage products, stock, and reports.</p>
+			<h1 class="text-2xl font-bold tracking-tight text-navy">Hardware Inventory</h1>
+			<p class="mt-1 text-sm text-ink-muted">Sign in to manage products, stock, and reports.</p>
 		</div>
 
 		<form
@@ -54,16 +54,16 @@
 					await update();
 				};
 			}}
-			class="space-y-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs sm:p-6"
+			class="space-y-4 rounded-2xl border border-border-warm bg-surface p-5 shadow-xs sm:p-6"
 		>
 			{#if form?.error}
-				<div class="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+				<div class="rounded-xl border border-terracotta/40 bg-terracotta-tint px-3.5 py-2.5 text-sm text-terracotta-ink">
 					{form.error}
 				</div>
 			{/if}
 
 			<div>
-				<label for="email" class="mb-1.5 block text-sm font-medium text-neutral-800">Email</label>
+				<label for="email" class="mb-1.5 block text-sm font-medium text-ink">Email</label>
 				<input
 					id="email"
 					name="email"
@@ -72,12 +72,12 @@
 					required
 					bind:value={email}
 					placeholder="admin@demo.com"
-					class="min-h-[46px] w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-base text-neutral-900 focus:border-neutral-900 focus:outline-none sm:text-sm"
+					class="min-h-[46px] w-full rounded-xl border border-border-input bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60 focus:border-navy focus:outline-none sm:text-sm"
 				/>
 			</div>
 
 			<div>
-				<label for="password" class="mb-1.5 block text-sm font-medium text-neutral-800">
+				<label for="password" class="mb-1.5 block text-sm font-medium text-ink">
 					Password
 				</label>
 				<input
@@ -88,26 +88,26 @@
 					required
 					bind:value={password}
 					placeholder="••••••••"
-					class="min-h-[46px] w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-base text-neutral-900 focus:border-neutral-900 focus:outline-none sm:text-sm"
+					class="min-h-[46px] w-full rounded-xl border border-border-input bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60 focus:border-navy focus:outline-none sm:text-sm"
 				/>
 			</div>
 
 			<button
 				type="submit"
 				disabled={submitting}
-				class="min-h-[48px] w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+				class="min-h-[48px] w-full rounded-xl bg-navy px-4 py-3 text-sm font-semibold text-surface hover:bg-navy-hover disabled:opacity-60"
 			>
 				{submitting ? 'Signing in...' : 'Sign in'}
 			</button>
 		</form>
 
-		<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+		<div class="rounded-2xl border border-border-warm bg-surface p-4 shadow-xs">
 			<div class="flex items-center justify-between gap-2">
-				<h2 class="text-xs font-semibold uppercase tracking-wide text-slate-600">
+				<h2 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">
 					Demo Credentials
 				</h2>
-				<span class="font-mono text-xs text-slate-600">
-					Password: <strong class="text-slate-900">{data.demo.password}</strong>
+				<span class="font-mono text-xs text-ink-muted">
+					Password: <strong class="text-ink">{data.demo.password}</strong>
 				</span>
 			</div>
 
@@ -117,11 +117,11 @@
 					onclick={() => fillDemo(data.demo.adminEmail, 'admin')}
 					class="flex min-h-[48px] flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left transition-colors {filledRole ===
 					'admin'
-						? 'border-amber-600 bg-amber-50/60'
-						: 'border-slate-200 bg-slate-50 hover:border-slate-400 hover:bg-slate-100'}"
+						? 'border-mustard bg-mustard-tint'
+						: 'border-border-warm bg-cream/60 hover:border-border-input hover:bg-cream'}"
 				>
-					<span class="text-xs font-semibold text-slate-900">Use Admin Demo</span>
-					<span class="font-mono text-[11px] text-slate-600">{data.demo.adminEmail}</span>
+					<span class="text-xs font-semibold text-navy">Use Admin Demo</span>
+					<span class="font-mono text-[11px] text-ink-muted">{data.demo.adminEmail}</span>
 				</button>
 
 				<button
@@ -129,15 +129,15 @@
 					onclick={() => fillDemo(data.demo.staffEmail, 'staff')}
 					class="flex min-h-[48px] flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left transition-colors {filledRole ===
 					'staff'
-						? 'border-amber-600 bg-amber-50/60'
-						: 'border-slate-200 bg-slate-50 hover:border-slate-400 hover:bg-slate-100'}"
+						? 'border-mustard bg-mustard-tint'
+						: 'border-border-warm bg-cream/60 hover:border-border-input hover:bg-cream'}"
 				>
-					<span class="text-xs font-semibold text-slate-900">Use Staff Demo</span>
-					<span class="font-mono text-[11px] text-slate-600">{data.demo.staffEmail}</span>
+					<span class="text-xs font-semibold text-navy">Use Staff Demo</span>
+					<span class="font-mono text-[11px] text-ink-muted">{data.demo.staffEmail}</span>
 				</button>
 			</div>
 			{#if filledRole}
-				<p class="mt-2.5 text-center text-xs font-medium text-emerald-800" role="status">
+				<p class="mt-2.5 text-center text-xs font-medium text-sage-ink" role="status">
 					✓ {filledRole === 'admin' ? 'Admin' : 'Staff'} demo credentials filled — tap Sign in above.
 				</p>
 			{/if}

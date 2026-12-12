@@ -36,14 +36,14 @@
 					{
 						label: 'Stock In',
 						data: inData,
-						backgroundColor: 'rgba(4, 120, 87, 0.88)',
+						backgroundColor: 'rgba(79, 127, 91, 0.92)',
 						borderRadius: 4,
 						maxBarThickness: 28
 					},
 					{
 						label: 'Stock Out',
 						data: outData,
-						backgroundColor: 'rgba(185, 28, 28, 0.88)',
+						backgroundColor: 'rgba(200, 75, 49, 0.92)',
 						borderRadius: 4,
 						maxBarThickness: 28
 					}
@@ -61,7 +61,7 @@
 						position: 'top',
 						align: 'end',
 						labels: {
-							color: '#334155',
+							color: '#1f2933',
 							boxWidth: 12,
 							usePointStyle: true,
 							pointStyle: 'circle'
@@ -71,7 +71,7 @@
 				scales: {
 					x: {
 						ticks: {
-							color: '#475569'
+							color: '#52606d'
 						},
 						grid: {
 							display: false
@@ -80,11 +80,11 @@
 					y: {
 						beginAtZero: true,
 						ticks: {
-							color: '#475569',
+							color: '#52606d',
 							precision: 0
 						},
 						grid: {
-							color: '#e2e8f0'
+							color: '#e2dac6'
 						}
 					}
 				}
@@ -101,7 +101,7 @@
 
 <div class="relative h-64 w-full sm:h-72">
 	{#if !ready}
-		<div class="absolute inset-0 animate-pulse rounded-lg bg-neutral-100"></div>
+		<div class="absolute inset-0 animate-pulse rounded-lg bg-cream-dark"></div>
 	{/if}
 	<canvas bind:this={canvas} class={ready ? 'opacity-100' : 'opacity-0'}></canvas>
 </div>

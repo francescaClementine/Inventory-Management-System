@@ -13,38 +13,38 @@
 	const pathname = $derived(page.url.pathname);
 </script>
 
-<div class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
+<div class="min-h-screen overflow-x-hidden bg-cream text-ink">
 	<a
 		href="#main-content"
-		class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-slate-900 focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+		class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-mustard focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
 	>
 		Skip to main content
 	</a>
 	{#if navigating.to}
-		<div class="fixed inset-x-0 top-0 z-50 h-1 animate-pulse bg-amber-600"></div>
+		<div class="fixed inset-x-0 top-0 z-50 h-1 animate-pulse bg-mustard"></div>
 	{/if}
 
-	<header class="sticky top-0 z-30 border-b border-slate-200 bg-white print:hidden">
+	<header class="sticky top-0 z-30 border-b-2 border-mustard bg-navy text-surface shadow-xs print:hidden">
 		<div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
 			<div class="flex items-center justify-between gap-3">
-				<a href="/dashboard" class="flex shrink-0 items-center gap-2 text-base font-bold tracking-tight text-slate-900">
-					<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-extrabold text-amber-400">
+				<a href="/dashboard" class="flex shrink-0 items-center gap-2.5 text-base font-bold tracking-tight text-surface">
+					<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-mustard text-xs font-extrabold text-ink">
 						IN
 					</span>
 					<span>Inventory</span>
 				</a>
-				<div class="flex items-center gap-2 text-xs text-slate-600 sm:hidden">
+				<div class="flex items-center gap-2 text-xs sm:hidden">
 					<span
-						class="rounded-full px-2 py-0.5 font-medium uppercase {data.isAdmin
-							? 'bg-slate-900 text-amber-300'
-							: 'bg-slate-200 text-slate-800'}"
+						class="rounded-full px-2 py-0.5 font-semibold uppercase {data.isAdmin
+							? 'bg-mustard text-ink'
+							: 'bg-surface/15 text-surface'}"
 					>
 						{data.role}
 					</span>
 					<form method="POST" action="/logout">
 						<button
 							type="submit"
-							class="min-h-[36px] rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+							class="min-h-[36px] rounded-lg border border-surface/30 px-2.5 py-1 text-xs font-medium text-surface hover:bg-surface/10"
 						>
 							Log out
 						</button>
@@ -59,8 +59,8 @@
 					class="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 						'/dashboard'
 					)
-						? 'bg-slate-900 text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+						? 'bg-mustard font-semibold text-ink'
+						: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 				>
 					Dashboard
 				</a>
@@ -70,8 +70,8 @@
 					class="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 						'/products'
 					)
-						? 'bg-slate-900 text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+						? 'bg-mustard font-semibold text-ink'
+						: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 				>
 					Products
 				</a>
@@ -81,10 +81,10 @@
 					class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 						'/stock/in'
 					)
-						? 'bg-slate-900 text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+						? 'bg-mustard font-semibold text-ink'
+						: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 				>
-					<span aria-hidden="true" class="h-2 w-2 rounded-full bg-emerald-500"></span>
+					<span aria-hidden="true" class="h-2 w-2 rounded-full bg-sage-tint ring-1 ring-sage"></span>
 					<span>Stock In</span>
 				</a>
 				<a
@@ -93,10 +93,10 @@
 					class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 						'/stock/out'
 					)
-						? 'bg-slate-900 text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+						? 'bg-mustard font-semibold text-ink'
+						: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 				>
-					<span aria-hidden="true" class="h-2 w-2 rounded-full bg-red-500"></span>
+					<span aria-hidden="true" class="h-2 w-2 rounded-full bg-terracotta-tint ring-1 ring-terracotta"></span>
 					<span>Stock Out</span>
 				</a>
 				<a
@@ -105,8 +105,8 @@
 					class="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 						'/stock/history'
 					)
-						? 'bg-slate-900 text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+						? 'bg-mustard font-semibold text-ink'
+						: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 				>
 					History
 				</a>
@@ -116,8 +116,8 @@
 					class="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 						'/reports'
 					)
-						? 'bg-slate-900 text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+						? 'bg-mustard font-semibold text-ink'
+						: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 				>
 					Reports
 				</a>
@@ -128,27 +128,27 @@
 						class="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors {pathname.startsWith(
 							'/settings'
 						)
-							? 'bg-slate-900 text-white'
-							: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+							? 'bg-mustard font-semibold text-ink'
+							: 'text-surface/85 hover:bg-surface/10 hover:text-surface'}"
 					>
 						Settings
 					</a>
 				{/if}
 			</nav>
 
-			<div class="hidden items-center gap-2 text-xs text-slate-600 sm:flex">
-				<span class="max-w-[140px] truncate">{data.userEmail}</span>
+			<div class="hidden items-center gap-2.5 text-xs sm:flex">
+				<span class="max-w-[140px] truncate text-surface/80">{data.userEmail}</span>
 				<span
-					class="rounded-full px-2 py-0.5 font-medium uppercase {data.isAdmin
-						? 'bg-slate-900 text-amber-300'
-						: 'bg-slate-200 text-slate-800'}"
+					class="rounded-full px-2.5 py-0.5 font-semibold uppercase {data.isAdmin
+						? 'bg-mustard text-ink'
+						: 'bg-surface/15 text-surface'}"
 				>
 					{data.role}
 				</span>
 				<form method="POST" action="/logout">
 					<button
 						type="submit"
-						class="min-h-[36px] rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+						class="min-h-[36px] rounded-lg border border-surface/30 px-2.5 py-1 text-xs font-medium text-surface hover:bg-surface/10"
 					>
 						Log out
 					</button>

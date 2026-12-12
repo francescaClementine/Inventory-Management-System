@@ -136,9 +136,9 @@
 
 <div class="space-y-5">
 	<!-- Print-only header -->
-	<div class="hidden border-b border-neutral-300 pb-3 print:block">
+	<div class="hidden border-b border-border-warm pb-3 print:block">
 		<h1 class="text-xl font-bold text-black">{reportTitleMap[data.filters.tab]}</h1>
-		<p class="text-xs text-neutral-600">
+		<p class="text-xs text-neutral-700">
 			Generated {new Date().toLocaleDateString()}
 			{#if data.filters.tab === 'movements'}
 				· Range: {data.filters.from} to {data.filters.to}
@@ -148,21 +148,21 @@
 
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
 		<div>
-			<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Reports</h1>
-			<p class="text-sm text-neutral-500">Inventory valuations, low stock, and movement analytics.</p>
+			<h1 class="text-2xl font-bold tracking-tight text-navy">Reports</h1>
+			<p class="text-sm text-ink-muted">Inventory valuations, low stock, and movement analytics.</p>
 		</div>
 
 		<div class="flex flex-wrap gap-2">
 			<a
 				href={buildExportUrl(data.filters.tab)}
-				class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50"
+				class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border-input bg-surface px-3.5 py-2 text-sm font-medium text-navy hover:bg-cream-dark"
 			>
 				Export CSV
 			</a>
 			<button
 				type="button"
 				onclick={() => window.print()}
-				class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-neutral-800"
+				class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-navy px-3.5 py-2 text-sm font-semibold text-surface hover:bg-navy-hover"
 			>
 				Print / Save PDF
 			</button>
@@ -176,8 +176,8 @@
 			aria-current={data.filters.tab === 'current-stock' ? 'page' : undefined}
 			class="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors {data
 				.filters.tab === 'current-stock'
-				? 'bg-neutral-900 text-white'
-				: 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'}"
+				? 'bg-navy font-semibold text-surface'
+				: 'border border-border-input bg-surface text-ink-muted hover:bg-cream-dark hover:text-ink'}"
 		>
 			Current Stock
 		</a>
@@ -186,8 +186,8 @@
 			aria-current={data.filters.tab === 'low-stock' ? 'page' : undefined}
 			class="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors {data
 				.filters.tab === 'low-stock'
-				? 'bg-neutral-900 text-white'
-				: 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'}"
+				? 'bg-navy font-semibold text-surface'
+				: 'border border-border-input bg-surface text-ink-muted hover:bg-cream-dark hover:text-ink'}"
 		>
 			Low Stock
 		</a>
@@ -196,8 +196,8 @@
 			aria-current={data.filters.tab === 'movements' ? 'page' : undefined}
 			class="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors {data
 				.filters.tab === 'movements'
-				? 'bg-neutral-900 text-white'
-				: 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'}"
+				? 'bg-navy font-semibold text-surface'
+				: 'border border-border-input bg-surface text-ink-muted hover:bg-cream-dark hover:text-ink'}"
 		>
 			Movements & Top Items
 		</a>
@@ -207,17 +207,17 @@
 	{#if data.filters.tab === 'current-stock'}
 		<form
 			onsubmit={applyFilters}
-			class="flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs sm:flex-row sm:items-end print:hidden"
+			class="flex flex-col gap-3 rounded-xl border border-border-warm bg-surface p-3.5 shadow-xs sm:flex-row sm:items-end print:hidden"
 		>
 			<div class="w-full sm:w-64">
-				<label for="stock-cat" class="mb-1 block text-xs font-medium text-neutral-600">
+				<label for="stock-cat" class="mb-1 block text-xs font-medium text-ink-muted">
 					Category
 				</label>
 				<select
 					id="stock-cat"
 					bind:value={categoryFilter}
 					onchange={() => applyFilters()}
-					class="min-h-[42px] w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900"
+					class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 				>
 					<option value="">All categories</option>
 					{#each data.categories as cat (cat.id)}
@@ -229,10 +229,10 @@
 	{:else if data.filters.tab === 'movements'}
 		<form
 			onsubmit={applyFilters}
-			class="space-y-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs print:hidden"
+			class="space-y-3 rounded-xl border border-border-warm bg-surface p-4 shadow-xs print:hidden"
 		>
 			<div class="flex flex-wrap items-center gap-2">
-				<span class="text-xs font-medium text-neutral-500">Presets:</span>
+				<span class="text-xs font-medium text-ink-muted">Presets:</span>
 				{#each [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days'], ['month', 'This month']] as [key, label] (key)}
 					<button
 						type="button"
@@ -240,8 +240,8 @@
 						class="min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors {isPresetActive(
 							key as 'today' | '7d' | '30d' | 'month'
 						)
-							? 'border-neutral-900 bg-neutral-900 text-white'
-							: 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100'}"
+							? 'border-mustard bg-mustard font-semibold text-ink'
+							: 'border-border-input bg-surface text-ink hover:bg-cream-dark'}"
 					>
 						{label}
 					</button>
@@ -250,29 +250,29 @@
 
 			<div class="grid gap-3 sm:grid-cols-12 sm:items-end">
 				<div class="sm:col-span-3">
-					<label for="rep-from" class="mb-1 block text-xs font-medium text-neutral-600">From</label>
+					<label for="rep-from" class="mb-1 block text-xs font-medium text-ink-muted">From</label>
 					<input
 						id="rep-from"
 						type="date"
 						bind:value={fromDate}
-						class="min-h-[42px] w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900"
+						class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 					/>
 				</div>
 				<div class="sm:col-span-3">
-					<label for="rep-to" class="mb-1 block text-xs font-medium text-neutral-600">To</label>
+					<label for="rep-to" class="mb-1 block text-xs font-medium text-ink-muted">To</label>
 					<input
 						id="rep-to"
 						type="date"
 						bind:value={toDate}
-						class="min-h-[42px] w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900"
+						class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 					/>
 				</div>
 				<div class="sm:col-span-2">
-					<label for="rep-type" class="mb-1 block text-xs font-medium text-neutral-600">Type</label>
+					<label for="rep-type" class="mb-1 block text-xs font-medium text-ink-muted">Type</label>
 					<select
 						id="rep-type"
 						bind:value={typeFilter}
-						class="min-h-[42px] w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900"
+						class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 					>
 						<option value="">All types</option>
 						<option value="in">Stock In</option>
@@ -280,13 +280,13 @@
 					</select>
 				</div>
 				<div class="sm:col-span-2">
-					<label for="rep-cat" class="mb-1 block text-xs font-medium text-neutral-600">
+					<label for="rep-cat" class="mb-1 block text-xs font-medium text-ink-muted">
 						Category
 					</label>
 					<select
 						id="rep-cat"
 						bind:value={categoryFilter}
-						class="min-h-[42px] w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900"
+						class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 					>
 						<option value="">All categories</option>
 						{#each data.categories as cat (cat.id)}
@@ -297,7 +297,7 @@
 				<div class="sm:col-span-2">
 					<button
 						type="submit"
-						class="min-h-[42px] w-full rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800"
+						class="min-h-[42px] w-full rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-surface hover:bg-navy-hover"
 					>
 						Apply
 					</button>
@@ -309,20 +309,20 @@
 	{#if isLoading}
 		<div class="space-y-3">
 			{#each [1, 2, 3] as idx (idx)}
-				<div class="h-16 animate-pulse rounded-xl border border-neutral-200 bg-white"></div>
+				<div class="h-16 animate-pulse rounded-xl border border-border-warm bg-surface"></div>
 			{/each}
 		</div>
 	{:else if data.filters.tab === 'current-stock' && data.currentStock}
 		<!-- 1. Current Stock Report -->
 		{#if data.currentStock.rows.length === 0}
-			<div class="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
-				<p class="font-medium text-neutral-900">No products in this report</p>
-				<p class="mt-1 text-sm text-neutral-500">Active products will appear here.</p>
+			<div class="rounded-xl border border-dashed border-border-input bg-surface p-10 text-center">
+				<p class="font-medium text-ink">No products in this report</p>
+				<p class="mt-1 text-sm text-ink-muted">Active products will appear here.</p>
 			</div>
 		{:else}
-			<div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs print:border-neutral-300 print:shadow-none">
-				<table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-					<thead class="bg-neutral-50 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+			<div class="overflow-x-auto rounded-xl border border-border-warm bg-surface shadow-xs print:border-neutral-300 print:shadow-none">
+				<table class="min-w-full divide-y divide-border-warm text-left text-sm">
+					<thead class="bg-cream text-xs font-semibold uppercase tracking-wide text-ink-muted">
 						<tr>
 							<th class="px-4 py-3">Product</th>
 							<th class="px-4 py-3">SKU</th>
@@ -335,28 +335,28 @@
 							{/if}
 						</tr>
 					</thead>
-					<tbody class="divide-y divide-neutral-100">
+					<tbody class="divide-y divide-border-warm/70">
 						{#each data.currentStock.rows as row (row.id)}
-							<tr>
-								<td class="px-4 py-2.5 font-medium text-neutral-900">{row.name}</td>
-								<td class="px-4 py-2.5 font-mono text-xs text-neutral-600">{row.sku}</td>
-								<td class="px-4 py-2.5 text-neutral-700">{row.category_name}</td>
-								<td class="px-4 py-2.5 text-right font-medium text-neutral-900">
+							<tr class="hover:bg-cream/40">
+								<td class="px-4 py-2.5 font-medium text-ink">{row.name}</td>
+								<td class="px-4 py-2.5 font-mono text-xs text-ink-muted">{row.sku}</td>
+								<td class="px-4 py-2.5 text-ink-muted">{row.category_name}</td>
+								<td class="px-4 py-2.5 text-right font-medium text-ink tabular-nums">
 									{row.current_stock}
 								</td>
-								<td class="px-4 py-2.5 text-neutral-600">{row.unit}</td>
+								<td class="px-4 py-2.5 text-ink-muted">{row.unit}</td>
 								{#if data.isAdmin}
-									<td class="px-4 py-2.5 text-right text-neutral-700">
+									<td class="px-4 py-2.5 text-right text-ink-muted tabular-nums">
 										₹{formatMoney(row.cost_price ?? 0)}
 									</td>
-									<td class="px-4 py-2.5 text-right font-medium text-neutral-900">
+									<td class="px-4 py-2.5 text-right font-medium text-ink tabular-nums">
 										₹{formatMoney(row.stock_value ?? 0)}
 									</td>
 								{/if}
 							</tr>
 						{/each}
 					</tbody>
-					<tfoot class="border-t-2 border-neutral-200 bg-neutral-50 font-semibold text-neutral-900">
+					<tfoot class="border-t-2 border-border-warm bg-cream font-semibold text-navy">
 						<tr>
 							<td class="px-4 py-3" colspan="3">
 								Total ({data.currentStock.rows.length} products)
@@ -364,7 +364,7 @@
 							<td class="px-4 py-3 text-right" colspan="2">—</td>
 							{#if data.isAdmin}
 								<td class="px-4 py-3 text-right">—</td>
-								<td class="px-4 py-3 text-right">
+								<td class="px-4 py-3 text-right tabular-nums">
 									₹{formatMoney(data.currentStock.totalStockValue ?? 0)}
 								</td>
 							{/if}
@@ -376,14 +376,14 @@
 	{:else if data.filters.tab === 'low-stock'}
 		<!-- 2. Low-Stock Report -->
 		{#if data.lowStockRows.length === 0}
-			<div class="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
-				<p class="font-medium text-neutral-900">No low-stock products</p>
-				<p class="mt-1 text-sm text-neutral-500">Every active product is above its low-stock threshold.</p>
+			<div class="rounded-xl border border-dashed border-sage/40 bg-sage-tint/60 p-10 text-center">
+				<p class="font-medium text-sage-ink">No low-stock products</p>
+				<p class="mt-1 text-sm text-ink-muted">Every active product is above its low-stock threshold.</p>
 			</div>
 		{:else}
-			<div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs print:border-neutral-300 print:shadow-none">
-				<table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-					<thead class="bg-neutral-50 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+			<div class="overflow-x-auto rounded-xl border border-border-warm bg-surface shadow-xs print:border-neutral-300 print:shadow-none">
+				<table class="min-w-full divide-y divide-border-warm text-left text-sm">
+					<thead class="bg-cream text-xs font-semibold uppercase tracking-wide text-ink-muted">
 						<tr>
 							<th class="px-4 py-3">Product</th>
 							<th class="px-4 py-3">SKU</th>
@@ -393,19 +393,19 @@
 							<th class="px-4 py-3 text-right">Below by</th>
 						</tr>
 					</thead>
-					<tbody class="divide-y divide-neutral-100">
+					<tbody class="divide-y divide-border-warm/70">
 						{#each data.lowStockRows as row (row.id)}
-							<tr>
-								<td class="px-4 py-2.5 font-medium text-neutral-900">{row.name}</td>
-								<td class="px-4 py-2.5 font-mono text-xs text-neutral-600">{row.sku}</td>
-								<td class="px-4 py-2.5 text-neutral-700">{row.category_name}</td>
-								<td class="px-4 py-2.5 text-right font-semibold text-red-700">
+							<tr class="hover:bg-cream/40">
+								<td class="px-4 py-2.5 font-medium text-ink">{row.name}</td>
+								<td class="px-4 py-2.5 font-mono text-xs text-ink-muted">{row.sku}</td>
+								<td class="px-4 py-2.5 text-ink-muted">{row.category_name}</td>
+								<td class="px-4 py-2.5 text-right font-semibold tabular-nums {Number(row.current_stock) <= 0 ? 'text-terracotta' : 'text-mustard-ink'}">
 									{row.current_stock} {row.unit}
 								</td>
-								<td class="px-4 py-2.5 text-right text-neutral-700">
+								<td class="px-4 py-2.5 text-right text-ink-muted tabular-nums">
 									{row.low_stock_threshold} {row.unit}
 								</td>
-								<td class="px-4 py-2.5 text-right font-semibold text-red-700">
+								<td class="px-4 py-2.5 text-right font-semibold text-terracotta-ink tabular-nums">
 									{row.deficit} {row.unit}
 								</td>
 							</tr>
@@ -417,43 +417,43 @@
 	{:else if data.filters.tab === 'movements' && data.movementsReport}
 		<!-- 3. Movement Report + Top Moving Items -->
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-			<div class="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
-				<p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Movements</p>
-				<p class="mt-1 text-2xl font-bold text-neutral-900">{data.movementsReport.rows.length}</p>
+			<div class="rounded-xl border border-steel/30 bg-steel-tint p-4 shadow-xs">
+				<p class="text-xs font-medium uppercase tracking-wide text-steel-ink">Movements</p>
+				<p class="mt-1 text-2xl font-bold text-navy tabular-nums">{data.movementsReport.rows.length}</p>
 			</div>
-			<div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-xs">
-				<p class="text-xs font-medium uppercase tracking-wide text-emerald-700">Total Stock In</p>
-				<p class="mt-1 text-2xl font-bold text-emerald-800">+{data.movementsReport.totalIn}</p>
+			<div class="rounded-xl border border-sage/35 bg-sage-tint p-4 shadow-xs">
+				<p class="text-xs font-medium uppercase tracking-wide text-sage-ink">Total Stock In</p>
+				<p class="mt-1 text-2xl font-bold text-sage-ink tabular-nums">+{data.movementsReport.totalIn}</p>
 			</div>
-			<div class="rounded-xl border border-red-200 bg-red-50/40 p-4 shadow-xs">
-				<p class="text-xs font-medium uppercase tracking-wide text-red-700">Total Stock Out</p>
-				<p class="mt-1 text-2xl font-bold text-red-800">-{data.movementsReport.totalOut}</p>
+			<div class="rounded-xl border border-terracotta/35 bg-terracotta-tint p-4 shadow-xs">
+				<p class="text-xs font-medium uppercase tracking-wide text-terracotta-ink">Total Stock Out</p>
+				<p class="mt-1 text-2xl font-bold text-terracotta-ink tabular-nums">-{data.movementsReport.totalOut}</p>
 			</div>
 		</div>
 
 		<!-- Top 10 Moving Items -->
-		<section class="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs print:border-neutral-300 print:shadow-none">
+		<section class="rounded-xl border border-border-warm bg-surface p-4 shadow-xs print:border-neutral-300 print:shadow-none">
 			<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
 				<div>
-					<h2 class="text-base font-semibold text-neutral-900">Top 10 Moving Items</h2>
-					<p class="text-xs text-neutral-500">
+					<h2 class="text-base font-semibold text-navy">Top 10 Moving Items</h2>
+					<p class="text-xs text-ink-muted">
 						Ranked by total stock-out quantity ({data.filters.from} to {data.filters.to})
 					</p>
 				</div>
 				<a
 					href={buildExportUrl('top-moving')}
-					class="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50 print:hidden"
+					class="inline-flex min-h-[38px] items-center rounded-lg border border-border-input bg-surface px-3 py-1.5 text-xs font-medium text-navy hover:bg-cream-dark print:hidden"
 				>
 					Export Top 10 CSV
 				</a>
 			</div>
 
 			{#if data.topMoving.length === 0}
-				<p class="py-4 text-center text-sm text-neutral-500">No stock-out movements in this date range.</p>
+				<p class="py-4 text-center text-sm text-ink-muted">No stock-out movements in this date range.</p>
 			{:else}
 				<div class="overflow-x-auto">
-					<table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-						<thead class="bg-neutral-50 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+					<table class="min-w-full divide-y divide-border-warm text-left text-sm">
+						<thead class="bg-cream text-xs font-semibold uppercase tracking-wide text-ink-muted">
 							<tr>
 								<th class="px-3 py-2">#</th>
 								<th class="px-3 py-2">Product</th>
@@ -464,20 +464,20 @@
 								<th class="px-3 py-2 text-right">Movements</th>
 							</tr>
 						</thead>
-						<tbody class="divide-y divide-neutral-100">
+						<tbody class="divide-y divide-border-warm/70">
 							{#each data.topMoving as item, i (item.product_id)}
-								<tr>
-									<td class="px-3 py-2 font-semibold text-neutral-500">{i + 1}</td>
-									<td class="px-3 py-2 font-medium text-neutral-900">{item.name}</td>
-									<td class="px-3 py-2 font-mono text-xs text-neutral-600">{item.sku}</td>
-									<td class="px-3 py-2 text-neutral-700">{item.category_name}</td>
-									<td class="px-3 py-2 text-right font-semibold text-red-700">
+								<tr class="hover:bg-cream/40">
+									<td class="px-3 py-2 font-semibold text-ink-muted tabular-nums">{i + 1}</td>
+									<td class="px-3 py-2 font-medium text-ink">{item.name}</td>
+									<td class="px-3 py-2 font-mono text-xs text-ink-muted">{item.sku}</td>
+									<td class="px-3 py-2 text-ink-muted">{item.category_name}</td>
+									<td class="px-3 py-2 text-right font-semibold text-terracotta-ink tabular-nums">
 										{item.total_out} {item.unit}
 									</td>
-									<td class="px-3 py-2 text-right text-neutral-700">
+									<td class="px-3 py-2 text-right text-ink tabular-nums">
 										{item.current_stock} {item.unit}
 									</td>
-									<td class="px-3 py-2 text-right text-neutral-600">{item.movement_count}</td>
+									<td class="px-3 py-2 text-right text-ink-muted tabular-nums">{item.movement_count}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -488,14 +488,14 @@
 
 		<!-- Detailed Movements Table -->
 		{#if data.movementsReport.rows.length === 0}
-			<div class="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center">
-				<p class="font-medium text-neutral-900">No movements in this range</p>
-				<p class="mt-1 text-sm text-neutral-500">Try a different date range, type, or category filter.</p>
+			<div class="rounded-xl border border-dashed border-border-input bg-surface p-10 text-center">
+				<p class="font-medium text-ink">No movements in this range</p>
+				<p class="mt-1 text-sm text-ink-muted">Try a different date range, type, or category filter.</p>
 			</div>
 		{:else}
-			<div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-xs print:border-neutral-300 print:shadow-none">
-				<table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-					<thead class="bg-neutral-50 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+			<div class="overflow-x-auto rounded-xl border border-border-warm bg-surface shadow-xs print:border-neutral-300 print:shadow-none">
+				<table class="min-w-full divide-y divide-border-warm text-left text-sm">
+					<thead class="bg-cream text-xs font-semibold uppercase tracking-wide text-ink-muted">
 						<tr>
 							<th class="px-4 py-3">Date</th>
 							<th class="px-4 py-3">Product</th>
@@ -507,28 +507,28 @@
 							<th class="px-4 py-3">By</th>
 						</tr>
 					</thead>
-					<tbody class="divide-y divide-neutral-100">
+					<tbody class="divide-y divide-border-warm/70">
 						{#each data.movementsReport.rows as m (m.id)}
-							<tr>
-								<td class="px-4 py-2.5 whitespace-nowrap text-xs text-neutral-500">
+							<tr class="hover:bg-cream/40">
+								<td class="px-4 py-2.5 whitespace-nowrap text-xs text-ink-muted tabular-nums">
 									{formatDateTime(m.created_at)}
 								</td>
 								<td class="px-4 py-2.5">
-									<div class="font-medium text-neutral-900">{m.product_name}</div>
-									<div class="font-mono text-xs text-neutral-500">{m.sku}</div>
+									<div class="font-medium text-ink">{m.product_name}</div>
+									<div class="font-mono text-xs text-ink-muted">{m.sku}</div>
 								</td>
-								<td class="px-4 py-2.5 text-neutral-700">{m.category_name}</td>
-								<td class="px-4 py-2.5 uppercase text-xs font-semibold {m.type === 'in' ? 'text-emerald-700' : 'text-red-700'}">
+								<td class="px-4 py-2.5 text-ink-muted">{m.category_name}</td>
+								<td class="px-4 py-2.5 uppercase text-xs font-semibold {m.type === 'in' ? 'text-sage-ink' : 'text-terracotta-ink'}">
 									{m.type}
 								</td>
-								<td class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">
+								<td class="px-4 py-2.5 text-right font-semibold whitespace-nowrap tabular-nums">
 									{m.type === 'in' ? '+' : '-'}{m.quantity} {m.unit}
 								</td>
-								<td class="px-4 py-2.5 capitalize text-neutral-700">{m.reason}</td>
-								<td class="px-4 py-2.5 text-xs text-neutral-600">
+								<td class="px-4 py-2.5 capitalize text-ink">{m.reason}</td>
+								<td class="px-4 py-2.5 text-xs text-ink-muted">
 									{m.supplier ? `${m.supplier}${m.note ? ` · ${m.note}` : ''}` : (m.note ?? '—')}
 								</td>
-								<td class="px-4 py-2.5 text-xs text-neutral-700">{m.actor}</td>
+								<td class="px-4 py-2.5 text-xs text-ink">{m.actor}</td>
 							</tr>
 						{/each}
 					</tbody>

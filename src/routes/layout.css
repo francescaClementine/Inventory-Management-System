@@ -1,14 +1,38 @@
 @import 'tailwindcss';
 
-:root {
-	--surface-canvas: #f8fafc;
-	--surface-card: #ffffff;
-	--ink-primary: #0f172a;
-	--ink-muted: #475569;
-	--border-subtle: #e2e8f0;
-	--accent-amber: #b45309;
-	--status-in: #047857;
-	--status-out: #b91c1c;
+@theme {
+	/* Surfaces & Text */
+	--color-cream: #faf6ec;
+	--color-surface: #ffffff;
+	--color-cream-dark: #f2ecdc;
+	--color-border-warm: #e2dac6;
+	--color-border-input: #cabfa7;
+	--color-ink: #1f2933;
+	--color-ink-muted: #52606d;
+
+	/* Brand & Accent */
+	--color-navy: #1d3557;
+	--color-navy-hover: #152843;
+	--color-mustard: #d48c2a;
+	--color-mustard-hover: #be7b20;
+	--color-mustard-tint: #fdf3df;
+	--color-mustard-ink: #6f4508;
+
+	/* Semantic Status */
+	--color-terracotta: #c84b31;
+	--color-terracotta-hover: #ac3d26;
+	--color-terracotta-tint: #fdf0ec;
+	--color-terracotta-ink: #932e19;
+
+	--color-sage: #4f7f5b;
+	--color-sage-hover: #3f694a;
+	--color-sage-tint: #edf4ef;
+	--color-sage-ink: #2c5236;
+
+	--color-steel: #4a78a8;
+	--color-steel-hover: #3b628c;
+	--color-steel-tint: #edf3f9;
+	--color-steel-ink: #274a6e;
 }
 
 @layer base {
@@ -18,12 +42,12 @@
 	}
 
 	body {
-		background-color: var(--surface-canvas);
-		color: var(--ink-primary);
+		background-color: var(--color-cream);
+		color: var(--color-ink);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--ink-primary);
+		outline: 2px solid var(--color-mustard);
 		outline-offset: 2px;
 	}
 

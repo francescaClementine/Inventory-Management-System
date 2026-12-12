@@ -34,12 +34,15 @@
 </script>
 
 <div class="mx-auto max-w-2xl space-y-6">
-	<div class="flex items-center justify-between">
+	<div class="flex items-center justify-between gap-2">
 		<div>
-			<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Categories</h1>
-			<p class="text-sm text-neutral-500">Manage product categories.</p>
+			<h1 class="text-2xl font-bold tracking-tight text-navy">Categories</h1>
+			<p class="text-sm text-ink-muted">Manage product categories.</p>
 		</div>
-		<a href="/products" class="text-sm font-medium text-neutral-600 hover:text-neutral-900">
+		<a
+			href="/products"
+			class="inline-flex min-h-[40px] items-center rounded-lg border border-border-input bg-surface px-3 py-1.5 text-sm font-medium text-navy hover:bg-cream-dark"
+		>
 			← Back to products
 		</a>
 	</div>
@@ -54,9 +57,9 @@
 				await update();
 			};
 		}}
-		class="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs"
+		class="rounded-xl border border-border-warm bg-surface p-4 shadow-xs"
 	>
-		<label for="new-category" class="mb-1.5 block text-sm font-medium text-neutral-800">
+		<label for="new-category" class="mb-1.5 block text-sm font-medium text-ink">
 			Add category
 		</label>
 		<div class="flex flex-col gap-2 sm:flex-row">
@@ -67,36 +70,36 @@
 				required
 				value={form?.createName ?? ''}
 				placeholder="e.g. Fasteners, Plumbing, Electrical"
-				class="min-h-[44px] flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+				class="min-h-[44px] flex-1 rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
 			/>
 			<button
 				type="submit"
 				disabled={creating}
-				class="min-h-[44px] rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-60"
+				class="min-h-[44px] rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-surface hover:bg-navy-hover disabled:opacity-60"
 			>
 				{creating ? 'Adding...' : 'Add category'}
 			</button>
 		</div>
 		{#if form?.createError}
-			<p class="mt-2 text-xs text-red-600">{form.createError}</p>
+			<p class="mt-2 text-xs text-terracotta-ink">{form.createError}</p>
 		{/if}
 	</form>
 
 	{#if form?.actionError}
-		<div class="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+		<div class="rounded-lg border border-terracotta/40 bg-terracotta-tint px-3.5 py-2.5 text-sm text-terracotta-ink">
 			{form.actionError}
 		</div>
 	{/if}
 
 	{#if data.categories.length === 0}
-		<div class="rounded-xl border border-dashed border-neutral-300 bg-white p-8 text-center">
-			<p class="text-base font-medium text-neutral-900">No categories yet</p>
-			<p class="mt-1 text-sm text-neutral-500">
+		<div class="rounded-xl border border-dashed border-border-input bg-surface p-8 text-center">
+			<p class="text-base font-medium text-ink">No categories yet</p>
+			<p class="mt-1 text-sm text-ink-muted">
 				Add at least one category above before creating products.
 			</p>
 		</div>
 	{:else}
-		<ul class="divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white shadow-xs">
+		<ul class="divide-y divide-border-warm rounded-xl border border-border-warm bg-surface shadow-xs">
 			{#each data.categories as category (category.id)}
 				<li class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
 					{#if editingId === category.id}
@@ -121,20 +124,20 @@
 								type="text"
 								required
 								bind:value={editingName}
-								class="min-h-[44px] flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+								class="min-h-[44px] flex-1 rounded-lg border border-border-input bg-surface px-3 py-1.5 text-sm text-ink focus:border-navy focus:outline-none"
 							/>
 							<div class="flex gap-2">
 								<button
 									type="submit"
 									disabled={savingId === category.id}
-									class="min-h-[44px] rounded-lg bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-60"
+									class="min-h-[44px] rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-surface hover:bg-navy-hover disabled:opacity-60"
 								>
 									{savingId === category.id ? 'Saving...' : 'Save'}
 								</button>
 								<button
 									type="button"
 									onclick={cancelEdit}
-									class="min-h-[44px] rounded-lg border border-neutral-300 px-3.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+									class="min-h-[44px] rounded-lg border border-border-input bg-surface px-3.5 py-2 text-xs font-medium text-ink hover:bg-cream-dark"
 								>
 									Cancel
 								</button>
@@ -142,8 +145,8 @@
 						</form>
 					{:else}
 						<div>
-							<p class="font-medium text-neutral-900">{category.name}</p>
-							<p class="text-xs text-neutral-500">
+							<p class="font-medium text-ink">{category.name}</p>
+							<p class="text-xs text-ink-muted tabular-nums">
 								{category.productCount} {category.productCount === 1 ? 'product' : 'products'}
 							</p>
 						</div>
@@ -152,7 +155,7 @@
 							<button
 								type="button"
 								onclick={() => startEdit(category)}
-								class="min-h-[44px] rounded-lg border border-neutral-300 px-3.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+								class="min-h-[44px] rounded-lg border border-border-input bg-surface px-3.5 py-2 text-xs font-medium text-navy hover:bg-cream-dark"
 							>
 								Rename
 							</button>
@@ -175,7 +178,7 @@
 									title={category.productCount > 0
 										? 'Cannot delete category while products use it'
 										: 'Delete category'}
-									class="min-h-[44px] rounded-lg border border-red-200 px-3.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+									class="min-h-[44px] rounded-lg border border-terracotta/40 bg-surface px-3.5 py-2 text-xs font-medium text-terracotta-ink hover:bg-terracotta-tint disabled:cursor-not-allowed disabled:opacity-40"
 								>
 									{deletingId === category.id ? 'Deleting...' : 'Delete'}
 								</button>

@@ -245,50 +245,62 @@
 										/>
 									{:else}
 										<div
-											class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-100 text-xs font-medium text-neutral-400"
+											class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600"
 										>
 											N/A
 										</div>
 									{/if}
 									<div>
-										<div class="flex flex-wrap items-center gap-2 font-medium text-neutral-900">
+										<div class="flex flex-wrap items-center gap-2 font-medium text-slate-900">
 											<span>{product.name}</span>
 											{#if isLowStock(product)}
-												<span
-													class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700"
-												>
-													Low stock
-												</span>
+												{#if Number(product.current_stock) <= 0}
+													<span
+														class="inline-flex items-center rounded-full border border-red-200 bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800"
+													>
+														Out of stock
+													</span>
+												{:else}
+													<span
+														class="inline-flex items-center rounded-full border border-amber-200 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900"
+													>
+														Low stock
+													</span>
+												{/if}
 											{/if}
 											{#if product.is_archived}
 												<span
-													class="inline-flex items-center rounded-full bg-neutral-200 px-2 py-0.5 text-xs font-medium text-neutral-700"
+													class="inline-flex items-center rounded-full bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-700"
 												>
 													Archived
 												</span>
 											{/if}
 										</div>
 										{#if product.supplier}
-											<p class="text-xs text-neutral-500">{product.supplier}</p>
+											<p class="text-xs text-slate-600">{product.supplier}</p>
 										{/if}
 									</div>
 								</div>
 							</td>
-							<td class="px-4 py-3 font-mono text-xs text-neutral-600">{product.sku}</td>
-							<td class="px-4 py-3 text-neutral-700">{product.category?.name ?? '—'}</td>
-							<td class="px-4 py-3 text-right text-neutral-700">
+							<td class="px-4 py-3 font-mono text-xs text-slate-600">{product.sku}</td>
+							<td class="px-4 py-3 text-slate-700">{product.category?.name ?? '—'}</td>
+							<td class="px-4 py-3 text-right text-slate-700 tabular-nums">
 								{formatCurrency(product.cost_price)}
 							</td>
-							<td class="px-4 py-3 text-right font-medium text-neutral-900">
+							<td class="px-4 py-3 text-right font-medium text-slate-900 tabular-nums">
 								{formatCurrency(product.selling_price)}
 							</td>
-							<td class="px-4 py-3 text-right">
+							<td class="px-4 py-3 text-right tabular-nums">
 								<span
-									class="font-medium {isLowStock(product) ? 'text-red-600' : 'text-neutral-900'}"
+									class="font-medium {Number(product.current_stock) <= 0
+										? 'text-red-800'
+										: isLowStock(product)
+											? 'text-amber-900'
+											: 'text-slate-900'}"
 								>
 									{product.current_stock} {product.unit}
 								</span>
-								<div class="text-xs text-neutral-400">min {product.low_stock_threshold}</div>
+								<div class="text-xs text-slate-600">min {product.low_stock_threshold}</div>
 							</td>
 							{#if data.isAdmin}
 								<td class="px-4 py-3 text-right">
@@ -356,13 +368,21 @@
 						{/if}
 						<div class="min-w-0 flex-1">
 							<div class="flex flex-wrap items-center gap-1.5">
-								<h2 class="font-semibold text-neutral-900">{product.name}</h2>
+								<h2 class="font-semibold text-slate-900">{product.name}</h2>
 								{#if isLowStock(product)}
-									<span
-										class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700"
-									>
-										Low stock
-									</span>
+									{#if Number(product.current_stock) <= 0}
+										<span
+											class="rounded-full border border-red-200 bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800"
+										>
+											Out of stock
+										</span>
+									{:else}
+										<span
+											class="rounded-full border border-amber-200 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900"
+										>
+											Low stock
+										</span>
+									{/if}
 								{/if}
 								{#if product.is_archived}
 									<span
@@ -456,7 +476,7 @@
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-500"
 						>
 							Previous
 						</span>
@@ -465,13 +485,13 @@
 					{#if data.page < data.totalPages}
 						<a
 							href={buildUrl({ page: data.page + 1 })}
-							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50"
 						>
 							Next
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-500"
 						>
 							Next
 						</span>

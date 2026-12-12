@@ -301,7 +301,7 @@
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-500"
 						>
 							Previous
 						</span>
@@ -310,13 +310,13 @@
 					{#if data.page < data.totalPages}
 						<a
 							href={buildUrl(data.page + 1)}
-							class="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-300 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
+							class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50"
 						>
 							Next
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-neutral-200 bg-neutral-100 px-3.5 py-2 text-neutral-400"
+							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-slate-500"
 						>
 							Next
 						</span>

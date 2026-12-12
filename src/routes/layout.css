@@ -1,13 +1,29 @@
 @import 'tailwindcss';
 
+:root {
+	--surface-canvas: #f8fafc;
+	--surface-card: #ffffff;
+	--ink-primary: #0f172a;
+	--ink-muted: #475569;
+	--border-subtle: #e2e8f0;
+	--accent-amber: #b45309;
+	--status-in: #047857;
+	--status-out: #b91c1c;
+}
+
 @layer base {
 	html {
 		line-height: 1.5;
 		-webkit-text-size-adjust: 100%;
 	}
 
+	body {
+		background-color: var(--surface-canvas);
+		color: var(--ink-primary);
+	}
+
 	:focus-visible {
-		outline: 2px solid #171717;
+		outline: 2px solid var(--ink-primary);
 		outline-offset: 2px;
 	}
 

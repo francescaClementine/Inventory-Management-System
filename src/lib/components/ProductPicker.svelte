@@ -60,10 +60,11 @@
 						Current stock
 					</span>
 					<span
-						class="text-base font-bold tabular-nums {Number(selectedProduct.current_stock) <=
-						Number(selectedProduct.low_stock_threshold)
-							? 'text-red-600'
-							: 'text-neutral-900'}"
+						class="text-base font-bold tabular-nums {Number(selectedProduct.current_stock) <= 0
+							? 'text-red-800'
+							: Number(selectedProduct.current_stock) <= Number(selectedProduct.low_stock_threshold)
+								? 'text-amber-900'
+								: 'text-slate-900'}"
 					>
 						{selectedProduct.current_stock} {selectedProduct.unit}
 					</span>
@@ -117,9 +118,11 @@
 										<span
 											class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums {Number(
 												product.current_stock
-											) <= Number(product.low_stock_threshold)
-												? 'bg-red-100 text-red-700'
-												: 'bg-neutral-100 text-neutral-800'}"
+											) <= 0
+												? 'border border-red-200 bg-red-100 text-red-800'
+												: Number(product.current_stock) <= Number(product.low_stock_threshold)
+													? 'border border-amber-200 bg-amber-100 text-amber-900'
+													: 'bg-slate-100 text-slate-800'}"
 										>
 											{product.current_stock} {product.unit}
 										</span>

@@ -33,16 +33,16 @@
 	}
 </script>
 
-<main class="flex min-h-screen items-center justify-center bg-neutral-50 px-4 py-8">
+<main class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
 	<div class="w-full max-w-md space-y-5">
 		<div class="text-center">
 			<div
-				class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-900 text-lg font-bold text-white"
+				class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-lg font-extrabold text-amber-400 shadow-xs"
 			>
 				IN
 			</div>
-			<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Hardware Inventory</h1>
-			<p class="mt-1 text-sm text-neutral-500">Sign in to manage products, stock, and reports.</p>
+			<h1 class="text-2xl font-bold tracking-tight text-slate-900">Hardware Inventory</h1>
+			<p class="mt-1 text-sm text-slate-600">Sign in to manage products, stock, and reports.</p>
 		</div>
 
 		<form
@@ -95,19 +95,19 @@
 			<button
 				type="submit"
 				disabled={submitting}
-				class="min-h-[48px] w-full rounded-xl bg-neutral-900 px-4 py-3 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-60"
+				class="min-h-[48px] w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
 			>
 				{submitting ? 'Signing in...' : 'Sign in'}
 			</button>
 		</form>
 
-		<div class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs">
+		<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
 			<div class="flex items-center justify-between gap-2">
-				<h2 class="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+				<h2 class="text-xs font-semibold uppercase tracking-wide text-slate-600">
 					Demo Credentials
 				</h2>
-				<span class="font-mono text-xs text-neutral-600">
-					Password: <strong class="text-neutral-900">{data.demo.password}</strong>
+				<span class="font-mono text-xs text-slate-600">
+					Password: <strong class="text-slate-900">{data.demo.password}</strong>
 				</span>
 			</div>
 
@@ -117,11 +117,11 @@
 					onclick={() => fillDemo(data.demo.adminEmail, 'admin')}
 					class="flex min-h-[48px] flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left transition-colors {filledRole ===
 					'admin'
-						? 'border-neutral-900 bg-neutral-100'
-						: 'border-neutral-200 bg-neutral-50 hover:border-neutral-400 hover:bg-neutral-100'}"
+						? 'border-amber-600 bg-amber-50/60'
+						: 'border-slate-200 bg-slate-50 hover:border-slate-400 hover:bg-slate-100'}"
 				>
-					<span class="text-xs font-semibold text-neutral-900">Use Admin Demo</span>
-					<span class="font-mono text-[11px] text-neutral-500">{data.demo.adminEmail}</span>
+					<span class="text-xs font-semibold text-slate-900">Use Admin Demo</span>
+					<span class="font-mono text-[11px] text-slate-600">{data.demo.adminEmail}</span>
 				</button>
 
 				<button
@@ -129,15 +129,15 @@
 					onclick={() => fillDemo(data.demo.staffEmail, 'staff')}
 					class="flex min-h-[48px] flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left transition-colors {filledRole ===
 					'staff'
-						? 'border-neutral-900 bg-neutral-100'
-						: 'border-neutral-200 bg-neutral-50 hover:border-neutral-400 hover:bg-neutral-100'}"
+						? 'border-amber-600 bg-amber-50/60'
+						: 'border-slate-200 bg-slate-50 hover:border-slate-400 hover:bg-slate-100'}"
 				>
-					<span class="text-xs font-semibold text-neutral-900">Use Staff Demo</span>
-					<span class="font-mono text-[11px] text-neutral-500">{data.demo.staffEmail}</span>
+					<span class="text-xs font-semibold text-slate-900">Use Staff Demo</span>
+					<span class="font-mono text-[11px] text-slate-600">{data.demo.staffEmail}</span>
 				</button>
 			</div>
 			{#if filledRole}
-				<p class="mt-2.5 text-center text-xs font-medium text-emerald-700" role="status">
+				<p class="mt-2.5 text-center text-xs font-medium text-emerald-800" role="status">
 					✓ {filledRole === 'admin' ? 'Admin' : 'Staff'} demo credentials filled — tap Sign in above.
 				</p>
 			{/if}

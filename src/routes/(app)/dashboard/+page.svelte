@@ -40,13 +40,13 @@
 
 <div class="space-y-6">
 	{#if showWelcome}
-		<div class="rounded-2xl border border-neutral-300 bg-white p-4 shadow-xs sm:p-5">
+		<div class="rounded-2xl border border-slate-200 border-l-4 border-l-amber-600 bg-white p-4 shadow-xs sm:p-5">
 			<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 				<div class="space-y-1">
-					<p class="text-sm font-semibold text-neutral-900">
+					<p class="text-sm font-semibold text-slate-900">
 						Welcome to the Hardware Inventory Demo
 					</p>
-					<p class="text-xs text-neutral-600 sm:text-sm">
+					<p class="text-xs text-slate-600 sm:text-sm">
 						Explore live stock alerts below, test <strong>Stock In</strong> / <strong>Stock Out</strong>
 						(negative stock is blocked automatically), or export CSV/PDF in <strong>Reports</strong>.
 						{#if data.isAdmin}
@@ -57,7 +57,7 @@
 				<button
 					type="button"
 					onclick={dismissWelcome}
-					class="min-h-[40px] shrink-0 self-start rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+					class="min-h-[40px] shrink-0 self-start rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
 				>
 					Got it
 				</button>
@@ -156,18 +156,18 @@
 
 			<div
 				class="rounded-xl border p-5 shadow-xs {data.summary.low_stock_count > 0
-					? 'border-red-200 bg-red-50/40'
-					: 'border-neutral-200 bg-white'}"
+					? 'border-amber-300 bg-amber-50/50'
+					: 'border-slate-200 bg-white'}"
 			>
-				<p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Low-stock items</p>
+				<p class="text-xs font-medium uppercase tracking-wide text-slate-600">Low-stock items</p>
 				<p
 					class="mt-2 text-3xl font-bold tracking-tight tabular-nums {data.summary.low_stock_count > 0
-						? 'text-red-700'
-						: 'text-neutral-900'}"
+						? 'text-amber-900'
+						: 'text-slate-900'}"
 				>
 					{data.summary.low_stock_count}
 				</p>
-				<p class="mt-1 text-xs text-neutral-500">At or below threshold</p>
+				<p class="mt-1 text-xs text-slate-600">At or below threshold</p>
 			</div>
 
 			<div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs">
@@ -221,19 +221,31 @@
 							<li class="flex flex-col gap-2.5 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
 								<div class="min-w-0 flex-1">
 									<div class="flex flex-wrap items-center gap-2">
-										<p class="truncate text-sm font-semibold text-neutral-900">{item.name}</p>
-										<span
-											class="inline-flex shrink-0 items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700"
-										>
-											{Number(item.current_stock) <= 0 ? 'Out of stock' : 'Low stock'}
-										</span>
+										<p class="truncate text-sm font-semibold text-slate-900">{item.name}</p>
+										{#if Number(item.current_stock) <= 0}
+											<span
+												class="inline-flex shrink-0 items-center rounded-full border border-red-200 bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800"
+											>
+												Out of stock
+											</span>
+										{:else}
+											<span
+												class="inline-flex shrink-0 items-center rounded-full border border-amber-200 bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900"
+											>
+												Low stock
+											</span>
+										{/if}
 									</div>
-									<p class="mt-0.5 font-mono text-xs text-neutral-500">
+									<p class="mt-0.5 font-mono text-xs text-slate-600 tabular-nums">
 										{item.sku} ·
-										<span class="font-sans font-semibold text-red-700">
+										<span
+											class="font-sans font-semibold {Number(item.current_stock) <= 0
+												? 'text-red-800'
+												: 'text-amber-900'}"
+										>
 											{item.current_stock} {item.unit}
 										</span>
-										<span class="font-sans text-neutral-400">
+										<span class="font-sans text-slate-600">
 											/ min {item.low_stock_threshold} {item.unit}
 										</span>
 									</p>

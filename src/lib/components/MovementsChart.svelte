@@ -36,14 +36,14 @@
 					{
 						label: 'Stock In',
 						data: inData,
-						backgroundColor: 'rgba(4, 120, 87, 0.85)',
+						backgroundColor: 'rgba(4, 120, 87, 0.88)',
 						borderRadius: 4,
 						maxBarThickness: 28
 					},
 					{
 						label: 'Stock Out',
 						data: outData,
-						backgroundColor: 'rgba(185, 28, 28, 0.85)',
+						backgroundColor: 'rgba(185, 28, 28, 0.88)',
 						borderRadius: 4,
 						maxBarThickness: 28
 					}
@@ -61,6 +61,7 @@
 						position: 'top',
 						align: 'end',
 						labels: {
+							color: '#334155',
 							boxWidth: 12,
 							usePointStyle: true,
 							pointStyle: 'circle'
@@ -69,6 +70,9 @@
 				},
 				scales: {
 					x: {
+						ticks: {
+							color: '#475569'
+						},
 						grid: {
 							display: false
 						}
@@ -76,7 +80,11 @@
 					y: {
 						beginAtZero: true,
 						ticks: {
+							color: '#475569',
 							precision: 0
+						},
+						grid: {
+							color: '#e2e8f0'
 						}
 					}
 				}

@@ -1,6 +1,6 @@
 # Kerala Kitchen Stock
 
-Mobile-first kitchen inventory, FEFO perishables, and closing-count tracker for small Kerala restaurants. **[Live Demo]([LIVE_DEMO_URL])** · **[Demo Video]([DEMO_VIDEO_URL])**
+Mobile-first kitchen inventory, FEFO perishables, and closing-count tracker for small Kerala restaurants. **[Live Demo](https://simplyims.vercel.app/)** · **[Demo Video]([DEMO_VIDEO_URL])**
 
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?style=flat-square&logo=svelte&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 

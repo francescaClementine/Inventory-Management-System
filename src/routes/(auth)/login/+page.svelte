@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import LanguageToggle from '#lib/components/LanguageToggle.svelte';
 	import { friendlyError } from '#lib/i18n';
 	import { localeState, tr } from '#lib/locale.svelte';
 
@@ -37,10 +36,6 @@
 </script>
 
 <main class="flex min-h-screen flex-col items-center justify-center bg-cream px-4 py-6">
-	<div class="mb-4 flex w-full max-w-md justify-end">
-		<LanguageToggle variant="light" />
-	</div>
-
 	<div class="w-full max-w-md space-y-5">
 		<div class="text-center">
 			<div
@@ -64,7 +59,9 @@
 			class="space-y-4 rounded-2xl border-2 border-border-warm bg-surface p-5 shadow-xs sm:p-6"
 		>
 			{#if form?.error}
-				<div class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink">
+				<div
+					class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink"
+				>
 					{friendlyError(form.error, localeState.current)}
 				</div>
 			{/if}
@@ -110,7 +107,7 @@
 
 		<div class="rounded-2xl border-2 border-border-warm bg-surface p-4 shadow-xs">
 			<div class="flex flex-wrap items-center justify-between gap-2">
-				<h2 class="text-xs font-bold uppercase tracking-wide text-ink-muted">
+				<h2 class="text-xs font-bold tracking-wide text-ink-muted uppercase">
 					{tr('quickDemoLogin')}
 				</h2>
 				<span class="font-mono text-xs text-ink-muted">

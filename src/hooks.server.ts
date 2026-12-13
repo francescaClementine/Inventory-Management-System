@@ -33,7 +33,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 		pathname === '/' ||
 		pathname === '/login' ||
 		pathname === '/logout' ||
-		pathname === '/api/language' ||
 		isProtectedPath(pathname);
 
 	const supabase = createSupabaseServerClient(event.cookies);

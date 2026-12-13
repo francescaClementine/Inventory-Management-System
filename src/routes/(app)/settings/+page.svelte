@@ -1,6 +1,5 @@
 <script lang="ts">
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
-	import LanguageToggle from '#lib/components/LanguageToggle.svelte';
 	import Toast from '#lib/components/Toast.svelte';
 	import { friendlyError } from '#lib/i18n';
 	import { localeState, tr } from '#lib/locale.svelte';
@@ -42,16 +41,15 @@
 </script>
 
 <div class="mx-auto max-w-2xl space-y-6">
-	<div class="flex flex-wrap items-center justify-between gap-3">
-		<div>
-			<h1 class="text-2xl font-bold tracking-tight text-navy">{tr('settingsTitle')}</h1>
-			<p class="text-sm font-medium text-ink-muted">{tr('settingsSub')}</p>
-		</div>
-		<LanguageToggle variant="light" />
+	<div>
+		<h1 class="text-2xl font-bold tracking-tight text-navy">{tr('settingsTitle')}</h1>
+		<p class="text-sm font-medium text-ink-muted">{tr('settingsSub')}</p>
 	</div>
 
 	{#if errorMessage}
-		<div class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink">
+		<div
+			class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink"
+		>
 			{friendlyError(errorMessage, localeState.current)}
 		</div>
 	{/if}

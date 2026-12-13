@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { navigating, page } from '$app/state';
-	import LanguageToggle from '#lib/components/LanguageToggle.svelte';
 	import { tr } from '#lib/locale.svelte';
 	import type { Snippet } from 'svelte';
 
@@ -26,23 +25,26 @@
 		<div class="fixed inset-x-0 top-0 z-50 h-1 animate-pulse bg-mustard"></div>
 	{/if}
 
-	<header class="sticky top-0 z-30 border-b-2 border-mustard bg-navy text-surface shadow-xs print:hidden">
+	<header
+		class="sticky top-0 z-30 border-b-2 border-mustard bg-navy text-surface shadow-xs print:hidden"
+	>
 		<div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 sm:px-6">
 			<div class="flex flex-wrap items-center justify-between gap-2">
 				<a
 					href="/dashboard"
 					class="flex min-h-[48px] shrink-0 items-center gap-2.5 text-base font-bold tracking-tight text-surface"
 				>
-					<span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-mustard text-xs font-extrabold text-ink">
+					<span
+						class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-mustard text-xs font-extrabold text-ink"
+					>
 						KS
 					</span>
 					<span>{tr('appName')}</span>
 				</a>
 
 				<div class="flex items-center gap-2">
-					<LanguageToggle variant="header" />
 					<span
-						class="hidden rounded-full px-3 py-1 text-xs font-bold uppercase sm:inline-flex {data.isAdmin
+						class="rounded-full px-3 py-1 text-xs font-bold uppercase {data.isAdmin
 							? 'bg-mustard text-ink'
 							: 'bg-surface/15 text-surface'}"
 					>
@@ -91,7 +93,8 @@
 						? 'bg-mustard text-ink'
 						: 'text-surface/90 hover:bg-surface/15 hover:text-surface'}"
 				>
-					<span aria-hidden="true" class="h-2.5 w-2.5 rounded-full bg-sage-tint ring-2 ring-sage"></span>
+					<span aria-hidden="true" class="h-2.5 w-2.5 rounded-full bg-sage-tint ring-2 ring-sage"
+					></span>
 					<span>{tr('navStockIn')}</span>
 				</a>
 				<a
@@ -103,7 +106,10 @@
 						? 'bg-mustard text-ink'
 						: 'text-surface/90 hover:bg-surface/15 hover:text-surface'}"
 				>
-					<span aria-hidden="true" class="h-2.5 w-2.5 rounded-full bg-terracotta-tint ring-2 ring-terracotta"></span>
+					<span
+						aria-hidden="true"
+						class="h-2.5 w-2.5 rounded-full bg-terracotta-tint ring-2 ring-terracotta"
+					></span>
 					<span>{tr('navStockOut')}</span>
 				</a>
 				<a

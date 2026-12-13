@@ -31,8 +31,7 @@
 			.filter((p) => {
 				const enName = p.name.toLowerCase();
 				const catEn = (p.category?.name ?? '').toLowerCase();
-				const catMl = formatCategoryName(p.category?.name, 'ml').toLowerCase();
-				return enName.includes(q) || catEn.includes(q) || catMl.includes(q);
+				return enName.includes(q) || catEn.includes(q);
 			})
 			.slice(0, 60);
 	});
@@ -76,7 +75,7 @@
 
 			<div class="flex items-center gap-3">
 				<div class="text-right">
-					<span class="block text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+					<span class="block text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
 						{tr('inStoreLabel')}
 					</span>
 					<span
@@ -86,7 +85,8 @@
 								? 'text-mustard-ink'
 								: 'text-sage-ink'}"
 					>
-						{selectedProduct.current_stock} {formatUnit(selectedProduct.unit, localeState.current)}
+						{selectedProduct.current_stock}
+						{formatUnit(selectedProduct.unit, localeState.current)}
 					</span>
 				</div>
 
@@ -161,7 +161,8 @@
 													? 'bg-mustard text-ink'
 													: 'bg-sage-tint text-sage-ink'}"
 										>
-											{product.current_stock} {formatUnit(product.unit, localeState.current)}
+											{product.current_stock}
+											{formatUnit(product.unit, localeState.current)}
 										</span>
 									</button>
 								</li>
@@ -174,6 +175,8 @@
 	{/if}
 
 	{#if error}
-		<p class="text-xs font-semibold text-terracotta-ink">{friendlyError(error, localeState.current)}</p>
+		<p class="text-xs font-semibold text-terracotta-ink">
+			{friendlyError(error, localeState.current)}
+		</p>
 	{/if}
 </div>

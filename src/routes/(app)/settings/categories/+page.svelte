@@ -91,7 +91,9 @@
 	</form>
 
 	{#if form?.actionError}
-		<div class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink">
+		<div
+			class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink"
+		>
 			{friendlyError(form.actionError, localeState.current)}
 		</div>
 	{/if}
@@ -102,7 +104,9 @@
 			<p class="mt-1 text-sm text-ink-muted">{tr('noCategoriesSub')}</p>
 		</div>
 	{:else}
-		<ul class="divide-y divide-border-warm rounded-2xl border border-border-warm bg-surface shadow-xs">
+		<ul
+			class="divide-y divide-border-warm rounded-2xl border border-border-warm bg-surface shadow-xs"
+		>
 			{#each data.categories as category (category.id)}
 				<li class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
 					{#if editingId === category.id}
@@ -154,16 +158,13 @@
 								<CategoryIcon category={category.name} class="h-5 w-5" />
 							</span>
 							<div>
-								<p class="font-bold text-ink">{formatCategoryName(category.name, localeState.current)}</p>
-								{#if localeState.current === 'ml' && formatCategoryName(category.name, 'ml') !== category.name}
-									<p class="text-xs font-medium text-ink-muted">
-										{category.name} · {category.productCount} {category.productCount === 1 ? tr('itemSingular') : tr('itemPlural')}
-									</p>
-								{:else}
-									<p class="text-xs font-medium text-ink-muted tabular-nums">
-										{category.productCount} {category.productCount === 1 ? tr('itemSingular') : tr('itemPlural')}
-									</p>
-								{/if}
+								<p class="font-bold text-ink">
+									{formatCategoryName(category.name, localeState.current)}
+								</p>
+								<p class="text-xs font-medium text-ink-muted tabular-nums">
+									{category.productCount}
+									{category.productCount === 1 ? tr('itemSingular') : tr('itemPlural')}
+								</p>
 							</div>
 						</div>
 

@@ -1,38 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
-	/* Surfaces & Text */
+	/* Surfaces & Text (Outdoor high-contrast Mid-Century Hardware/Kitchen palette) */
 	--color-cream: #faf6ec;
 	--color-surface: #ffffff;
-	--color-cream-dark: #f2ecdc;
-	--color-border-warm: #e2dac6;
-	--color-border-input: #cabfa7;
-	--color-ink: #1f2933;
-	--color-ink-muted: #52606d;
+	--color-cream-dark: #efe7d4;
+	--color-border-warm: #d4c8ae;
+	--color-border-input: #8f8267;
+	--color-ink: #111827;
+	--color-ink-muted: #3e4c59;
 
 	/* Brand & Accent */
-	--color-navy: #1d3557;
-	--color-navy-hover: #152843;
+	--color-navy: #162c49;
+	--color-navy-hover: #0f2036;
 	--color-mustard: #d48c2a;
-	--color-mustard-hover: #be7b20;
+	--color-mustard-hover: #b8741a;
 	--color-mustard-tint: #fdf3df;
-	--color-mustard-ink: #6f4508;
+	--color-mustard-ink: #5c3704;
 
-	/* Semantic Status */
-	--color-terracotta: #c84b31;
-	--color-terracotta-hover: #ac3d26;
+	/* Semantic Status (AA+ high contrast for outdoor readability) */
+	--color-terracotta: #b83d24;
+	--color-terracotta-hover: #992f19;
 	--color-terracotta-tint: #fdf0ec;
-	--color-terracotta-ink: #932e19;
+	--color-terracotta-ink: #7f2210;
 
-	--color-sage: #4f7f5b;
-	--color-sage-hover: #3f694a;
-	--color-sage-tint: #edf4ef;
-	--color-sage-ink: #2c5236;
+	--color-sage: #3a6b47;
+	--color-sage-hover: #2c5537;
+	--color-sage-tint: #ebf4ed;
+	--color-sage-ink: #1f4529;
 
-	--color-steel: #4a78a8;
-	--color-steel-hover: #3b628c;
-	--color-steel-tint: #edf3f9;
-	--color-steel-ink: #274a6e;
+	--color-steel: #396491;
+	--color-steel-hover: #2c5076;
+	--color-steel-tint: #ebf2f9;
+	--color-steel-ink: #1b3b5c;
 }
 
 @layer base {
@@ -47,7 +47,7 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-mustard);
+		outline: 3px solid var(--color-mustard);
 		outline-offset: 2px;
 	}
 

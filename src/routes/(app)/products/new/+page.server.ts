@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { requireAdmin } from '#lib/server/auth';
 import {
+	generateAutoSku,
 	getCategories,
 	mapProductDbError,
 	uploadProductImage,
@@ -22,15 +23,17 @@ export const actions: Actions = {
 
 		if (!parsed.values || parsed.fieldErrors) {
 			return fail(400, {
-				error: 'Please fix the highlighted fields.',
+				error: 'Please check the highlighted fields.',
 				fieldErrors: parsed.fieldErrors,
 				values: parsed.raw
 			});
 		}
 
+		const autoSku = generateAutoSku(parsed.values.name);
+
 		let imageUrl: string | null = null;
 		if (parsed.imageFile) {
-			const uploaded = await uploadProductImage(supabase, parsed.imageFile, parsed.values.sku);
+			const uploaded = await uploadProductImage(supabase, parsed.imageFile, autoSku);
 			if (uploaded.error) {
 				return fail(400, {
 					error: uploaded.error,
@@ -41,14 +44,13 @@ export const actions: Actions = {
 			imageUrl = uploaded.url ?? null;
 		}
 
-		// current_stock is never accepted from the product form; DB defaults it to 0
+		// current_stock is never accepted from the item form; DB defaults it to 0
 		const { error: insertError } = await supabase.from('products').insert({
 			name: parsed.values.name,
-			sku: parsed.values.sku,
+			sku: autoSku,
 			category_id: parsed.values.category_id,
 			unit: parsed.values.unit,
 			cost_price: parsed.values.cost_price,
-			selling_price: parsed.values.selling_price,
 			low_stock_threshold: parsed.values.low_stock_threshold,
 			supplier: parsed.values.supplier,
 			image_url: imageUrl

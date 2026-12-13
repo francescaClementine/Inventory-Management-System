@@ -2,7 +2,10 @@
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { navigating } from '$app/state';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import { formatCategoryName, formatUnit, friendlyError } from '#lib/i18n';
+	import { localeState, tr } from '#lib/locale.svelte';
 	import type { CategoryItem, ProductRecord } from '#lib/server/products';
 
 	interface PageData {
@@ -85,8 +88,9 @@
 		archiveFormEl.requestSubmit();
 	}
 
-	function formatCurrency(val: number): string {
-		return `₹${Number(val).toFixed(2)}`;
+	function formatPrice(val: number): string {
+		const n = Number(val);
+		return n > 0 ? `₹${n.toFixed(2)}` : '—';
 	}
 
 	function isLowStock(product: ProductRecord): boolean {
@@ -97,24 +101,24 @@
 <div class="space-y-5">
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 		<div>
-			<h1 class="text-2xl font-bold tracking-tight text-navy">Products</h1>
-			<p class="text-sm text-ink-muted tabular-nums">
-				{data.totalCount} {data.totalCount === 1 ? 'item' : 'items'} found
+			<h1 class="text-2xl font-bold tracking-tight text-navy">{tr('itemsTitle')}</h1>
+			<p class="text-sm font-medium text-ink-muted tabular-nums">
+				{data.totalCount} {data.totalCount === 1 ? tr('itemSingular') : tr('itemPlural')} {tr('foundSuffix')}
 			</p>
 		</div>
 		{#if data.isAdmin}
 			<a
 				href="/products/new"
-				class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-surface hover:bg-navy-hover sm:w-auto"
+				class="inline-flex min-h-[50px] w-full items-center justify-center rounded-xl bg-navy px-5 py-2.5 text-base font-bold text-surface hover:bg-navy-hover sm:w-auto sm:text-sm"
 			>
-				+ Add product
+				{tr('addItem')}
 			</a>
 		{/if}
 	</div>
 
 	{#if form?.actionError}
-		<div class="rounded-lg border border-terracotta/40 bg-terracotta-tint px-3.5 py-2.5 text-sm text-terracotta-ink">
-			{form.actionError}
+		<div class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink">
+			{friendlyError(form.actionError, localeState.current)}
 		</div>
 	{/if}
 
@@ -123,55 +127,55 @@
 		class="grid gap-3 rounded-xl border border-border-warm bg-surface p-3.5 shadow-xs sm:grid-cols-12 sm:items-center"
 	>
 		<div class="sm:col-span-5">
-			<label for="search" class="sr-only">Search by name or SKU</label>
+			<label for="search" class="sr-only">{tr('searchItemsPlaceholder')}</label>
 			<input
 				id="search"
 				type="search"
 				bind:value={searchQuery}
-				placeholder="Search by name or SKU..."
-				class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-navy focus:outline-none"
+				placeholder={tr('searchItemsPlaceholder')}
+				class="min-h-[48px] w-full rounded-xl border-2 border-border-input bg-surface px-3.5 py-2 text-base text-ink placeholder:text-ink-muted/75 focus:border-navy focus:outline-none sm:text-sm"
 			/>
 		</div>
 
 		<div class="sm:col-span-3">
-			<label for="category-filter" class="sr-only">Filter by category</label>
+			<label for="category-filter" class="sr-only">{tr('categoryLabel')}</label>
 			<select
 				id="category-filter"
 				bind:value={selectedCategory}
 				onchange={() => applyFilters()}
-				class="min-h-[42px] w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
+				class="min-h-[48px] w-full rounded-xl border-2 border-border-input bg-surface px-3 py-2 text-base text-ink focus:border-navy focus:outline-none sm:text-sm"
 			>
-				<option value="">All categories</option>
+				<option value="">{tr('allCategories')}</option>
 				{#each data.categories as cat (cat.id)}
-					<option value={cat.id}>{cat.name}</option>
+					<option value={cat.id}>{formatCategoryName(cat.name, localeState.current)}</option>
 				{/each}
 			</select>
 		</div>
 
-		<div class="flex flex-wrap items-center justify-between gap-3 sm:col-span-4 sm:justify-end">
-			<label class="flex cursor-pointer items-center gap-2 text-sm text-ink">
+		<div class="flex flex-wrap items-center justify-between gap-2 sm:col-span-4 sm:justify-end">
+			<label class="flex min-h-[48px] cursor-pointer items-center gap-2 px-1 text-sm font-medium text-ink">
 				<input
 					type="checkbox"
 					bind:checked={showArchived}
 					onchange={() => applyFilters()}
-					class="h-4 w-4 rounded border-border-input accent-navy"
+					class="h-5 w-5 rounded border-border-input accent-navy"
 				/>
-				<span>Show archived</span>
+				<span>{tr('showArchived')}</span>
 			</label>
 
 			<div class="flex items-center gap-2">
 				<button
 					type="submit"
-					class="min-h-[40px] rounded-lg border border-navy/20 bg-navy px-3.5 py-2 text-sm font-medium text-surface hover:bg-navy-hover"
+					class="min-h-[48px] rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-surface hover:bg-navy-hover"
 				>
-					Search
+					{tr('search')}
 				</button>
 				{#if hasActiveFilters}
 					<a
 						href="/products"
-						class="inline-flex min-h-[40px] items-center rounded-lg border border-border-input bg-surface px-3 py-2 text-sm font-medium text-ink-muted hover:bg-cream-dark hover:text-ink"
+						class="inline-flex min-h-[48px] items-center rounded-xl border-2 border-border-input bg-surface px-3.5 py-2 text-sm font-semibold text-ink hover:bg-cream-dark"
 					>
-						Reset
+						{tr('reset')}
 					</a>
 				{/if}
 			</div>
@@ -185,50 +189,47 @@
 			{/each}
 		</div>
 	{:else if data.products.length === 0}
-		<div class="rounded-xl border border-dashed border-border-input bg-surface p-10 text-center">
-			<p class="text-base font-medium text-ink">
-				{hasActiveFilters ? 'No products match your filters' : 'No products yet'}
+		<div class="rounded-2xl border-2 border-dashed border-border-input bg-surface p-10 text-center">
+			<p class="text-base font-bold text-ink">
+				{hasActiveFilters ? tr('noItemsMatchTitle') : tr('noItemsYetTitle')}
 			</p>
 			<p class="mt-1 text-sm text-ink-muted">
 				{hasActiveFilters
-					? 'Try adjusting your search term, category, or archived filter.'
+					? tr('noItemsMatchSub')
 					: data.isAdmin
-						? 'Get started by adding your first product.'
-						: 'Products added by an admin will appear here.'}
+						? tr('noItemsYetOwner')
+						: tr('noItemsYetStaff')}
 			</p>
-			<div class="mt-4 flex justify-center gap-2">
+			<div class="mt-5 flex justify-center gap-2">
 				{#if hasActiveFilters}
 					<a
 						href="/products"
-						class="inline-flex min-h-[44px] items-center rounded-lg border border-border-input bg-surface px-4 py-2 text-sm font-medium text-ink hover:bg-cream-dark"
+						class="inline-flex min-h-[48px] items-center rounded-xl border-2 border-border-input bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-cream-dark"
 					>
-						Clear filters
+						{tr('clearFilters')}
 					</a>
 				{/if}
 				{#if data.isAdmin && !hasActiveFilters}
 					<a
 						href="/products/new"
-						class="inline-flex min-h-[44px] items-center rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-surface hover:bg-navy-hover"
+						class="inline-flex min-h-[48px] items-center rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-surface hover:bg-navy-hover"
 					>
-						+ Add product
+						{tr('addItem')}
 					</a>
 				{/if}
 			</div>
 		</div>
 	{:else}
-		<!-- Desktop table -->
 		<div class="hidden overflow-x-auto rounded-xl border border-border-warm bg-surface shadow-xs md:block">
 			<table class="min-w-full divide-y divide-border-warm text-left text-sm">
-				<thead class="bg-cream text-xs font-semibold uppercase tracking-wide text-ink-muted">
+				<thead class="bg-cream text-xs font-bold uppercase tracking-wide text-ink-muted">
 					<tr>
-						<th class="px-4 py-3">Product</th>
-						<th class="px-4 py-3">SKU</th>
-						<th class="px-4 py-3">Category</th>
-						<th class="px-4 py-3 text-right">Cost</th>
-						<th class="px-4 py-3 text-right">Selling</th>
-						<th class="px-4 py-3 text-right">Stock</th>
+						<th class="px-4 py-3.5">{tr('colItem')}</th>
+						<th class="px-4 py-3.5">{tr('colCategory')}</th>
+						<th class="px-4 py-3.5 text-right">{tr('colPriceUnit')}</th>
+						<th class="px-4 py-3.5 text-right">{tr('colStock')}</th>
 						{#if data.isAdmin}
-							<th class="px-4 py-3 text-right">Actions</th>
+							<th class="px-4 py-3.5 text-right">{tr('colActions')}</th>
 						{/if}
 					</tr>
 				</thead>
@@ -241,75 +242,78 @@
 										<img
 											src={product.image_url}
 											alt={product.name}
-											class="h-10 w-10 shrink-0 rounded-md border border-border-warm object-cover"
+											class="h-11 w-11 shrink-0 rounded-lg border border-border-warm object-cover"
 										/>
 									{:else}
 										<div
-											class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border-warm bg-cream text-xs font-medium text-ink-muted"
+											class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-warm bg-cream text-navy"
 										>
-											N/A
+											<CategoryIcon category={product.category?.name} class="h-5 w-5" />
 										</div>
 									{/if}
 									<div>
-										<div class="flex flex-wrap items-center gap-2 font-medium text-ink">
+										<div class="flex flex-wrap items-center gap-2 font-semibold text-ink">
 											<span>{product.name}</span>
 											{#if isLowStock(product)}
 												{#if Number(product.current_stock) <= 0}
 													<span
-														class="inline-flex items-center rounded-full bg-terracotta px-2 py-0.5 text-xs font-semibold text-surface"
+														class="inline-flex items-center rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold text-surface"
 													>
-														Out of stock
+														{tr('outOfStock')}
 													</span>
 												{:else}
 													<span
-														class="inline-flex items-center rounded-full bg-mustard px-2 py-0.5 text-xs font-semibold text-ink"
+														class="inline-flex items-center rounded-full bg-mustard px-2.5 py-0.5 text-xs font-bold text-ink"
 													>
-														Low stock
+														{tr('lowStock')}
 													</span>
 												{/if}
 											{/if}
 											{#if product.is_archived}
 												<span
-													class="inline-flex items-center rounded-full bg-steel-tint px-2 py-0.5 text-xs font-medium text-steel-ink"
+													class="inline-flex items-center rounded-full bg-steel-tint px-2.5 py-0.5 text-xs font-semibold text-steel-ink"
 												>
-													Archived
+													{tr('archivedBadge')}
 												</span>
 											{/if}
 										</div>
 										{#if product.supplier}
-											<p class="text-xs text-ink-muted">{product.supplier}</p>
+											<p class="text-xs font-medium text-ink-muted">{product.supplier}</p>
 										{/if}
 									</div>
 								</div>
 							</td>
-							<td class="px-4 py-3 font-mono text-xs text-ink-muted">{product.sku}</td>
-							<td class="px-4 py-3 text-ink-muted">{product.category?.name ?? '—'}</td>
-							<td class="px-4 py-3 text-right text-ink-muted tabular-nums">
-								{formatCurrency(product.cost_price)}
+							<td class="px-4 py-3 text-ink-muted">
+								<span class="inline-flex items-center gap-1.5 font-medium">
+									<CategoryIcon category={product.category?.name} class="h-4 w-4 text-navy" />
+									<span>{formatCategoryName(product.category?.name, localeState.current)}</span>
+								</span>
 							</td>
-							<td class="px-4 py-3 text-right font-medium text-ink tabular-nums">
-								{formatCurrency(product.selling_price)}
+							<td class="px-4 py-3 text-right font-medium text-ink-muted tabular-nums">
+								{formatPrice(product.cost_price)}
 							</td>
 							<td class="px-4 py-3 text-right tabular-nums">
 								<span
-									class="font-semibold {Number(product.current_stock) <= 0
+									class="font-bold {Number(product.current_stock) <= 0
 										? 'text-terracotta'
 										: isLowStock(product)
 											? 'text-mustard-ink'
 											: 'text-sage-ink'}"
 								>
-									{product.current_stock} {product.unit}
+									{product.current_stock} {formatUnit(product.unit, localeState.current)}
 								</span>
-								<div class="text-xs text-ink-muted">min {product.low_stock_threshold}</div>
+								<div class="text-xs font-medium text-ink-muted">
+									{tr('alertAtLabel')} {product.low_stock_threshold}
+								</div>
 							</td>
 							{#if data.isAdmin}
 								<td class="px-4 py-3 text-right">
 									<div class="inline-flex items-center gap-2">
 										<a
 											href="/products/{product.id}/edit"
-											class="rounded-md border border-border-input bg-surface px-2.5 py-1 text-xs font-medium text-navy hover:bg-cream-dark"
+											class="inline-flex min-h-[48px] items-center rounded-xl border-2 border-border-input bg-surface px-3.5 py-2 text-xs font-bold text-navy hover:bg-cream-dark"
 										>
-											Edit
+											{tr('edit')}
 										</a>
 										{#if product.is_archived}
 											<form
@@ -327,18 +331,18 @@
 												<button
 													type="submit"
 													disabled={restoringId === product.id}
-													class="rounded-md border border-sage/40 bg-sage-tint px-2.5 py-1 text-xs font-medium text-sage-ink hover:bg-sage/20 disabled:opacity-50"
+													class="min-h-[48px] rounded-xl border-2 border-sage/50 bg-sage-tint px-3.5 py-2 text-xs font-bold text-sage-ink hover:bg-sage/20 disabled:opacity-50"
 												>
-													{restoringId === product.id ? 'Restoring...' : 'Restore'}
+													{restoringId === product.id ? tr('restoring') : tr('restore')}
 												</button>
 											</form>
 										{:else}
 											<button
 												type="button"
 												onclick={() => openArchiveDialog(product)}
-												class="rounded-md border border-terracotta/40 bg-surface px-2.5 py-1 text-xs font-medium text-terracotta-ink hover:bg-terracotta-tint"
+												class="min-h-[48px] rounded-xl border-2 border-terracotta/50 bg-surface px-3.5 py-2 text-xs font-bold text-terracotta-ink hover:bg-terracotta-tint"
 											>
-												Archive
+												{tr('archive')}
 											</button>
 										{/if}
 									</div>
@@ -350,11 +354,10 @@
 			</table>
 		</div>
 
-		<!-- Mobile cards -->
 		<div class="space-y-3 md:hidden">
 			{#each data.products as product (product.id)}
 				<div
-					class="rounded-xl border border-border-warm bg-surface p-4 shadow-xs {product.is_archived
+					class="rounded-2xl border border-border-warm bg-surface p-4 shadow-xs {product.is_archived
 						? 'opacity-75'
 						: ''}"
 				>
@@ -363,61 +366,66 @@
 							<img
 								src={product.image_url}
 								alt={product.name}
-								class="h-12 w-12 shrink-0 rounded-md border border-border-warm object-cover"
+								class="h-12 w-12 shrink-0 rounded-lg border border-border-warm object-cover"
 							/>
+						{:else}
+							<div
+								class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-warm bg-cream text-navy"
+							>
+								<CategoryIcon category={product.category?.name} class="h-5 w-5" />
+							</div>
 						{/if}
 						<div class="min-w-0 flex-1">
 							<div class="flex flex-wrap items-center gap-1.5">
-								<h2 class="font-semibold text-ink">{product.name}</h2>
+								<h2 class="text-base font-bold text-ink">{product.name}</h2>
 								{#if isLowStock(product)}
 									{#if Number(product.current_stock) <= 0}
 										<span
-											class="rounded-full bg-terracotta px-2 py-0.5 text-xs font-semibold text-surface"
+											class="rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold text-surface"
 										>
-											Out of stock
+											{tr('outOfStock')}
 										</span>
 									{:else}
 										<span
-											class="rounded-full bg-mustard px-2 py-0.5 text-xs font-semibold text-ink"
+											class="rounded-full bg-mustard px-2.5 py-0.5 text-xs font-bold text-ink"
 										>
-											Low stock
+											{tr('lowStock')}
 										</span>
 									{/if}
 								{/if}
 								{#if product.is_archived}
 									<span
-										class="rounded-full bg-steel-tint px-2 py-0.5 text-xs font-medium text-steel-ink"
+										class="rounded-full bg-steel-tint px-2.5 py-0.5 text-xs font-semibold text-steel-ink"
 									>
-										Archived
+										{tr('archivedBadge')}
 									</span>
 								{/if}
 							</div>
-							<p class="mt-0.5 font-mono text-xs text-ink-muted">
-								{product.sku} · {product.category?.name ?? 'Uncategorized'}
+							<p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-muted">
+								<span>{formatCategoryName(product.category?.name, localeState.current)}</span>
+								{#if product.supplier}
+									<span>· {product.supplier}</span>
+								{/if}
 							</p>
 						</div>
 					</div>
 
-					<div class="mt-3 grid grid-cols-3 gap-2 border-t border-border-warm pt-3 text-xs tabular-nums">
+					<div class="mt-3 grid grid-cols-2 gap-2 border-t border-border-warm pt-3 text-sm tabular-nums">
 						<div>
-							<span class="text-ink-muted">Stock</span>
+							<span class="text-xs font-medium text-ink-muted">{tr('colStock')}</span>
 							<p
-								class="font-semibold {Number(product.current_stock) <= 0
+								class="font-bold {Number(product.current_stock) <= 0
 									? 'text-terracotta'
 									: isLowStock(product)
 										? 'text-mustard-ink'
 										: 'text-sage-ink'}"
 							>
-								{product.current_stock} {product.unit}
+								{product.current_stock} {formatUnit(product.unit, localeState.current)}
 							</p>
 						</div>
 						<div>
-							<span class="text-ink-muted">Cost</span>
-							<p class="font-medium text-ink">{formatCurrency(product.cost_price)}</p>
-						</div>
-						<div>
-							<span class="text-ink-muted">Selling</span>
-							<p class="font-semibold text-ink">{formatCurrency(product.selling_price)}</p>
+							<span class="text-xs font-medium text-ink-muted">{tr('colPriceUnit')}</span>
+							<p class="font-semibold text-ink">{formatPrice(product.cost_price)}</p>
 						</div>
 					</div>
 
@@ -425,9 +433,9 @@
 						<div class="mt-3 flex gap-2 border-t border-border-warm pt-3">
 							<a
 								href="/products/{product.id}/edit"
-								class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-border-input bg-surface text-xs font-medium text-navy hover:bg-cream-dark"
+								class="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border-2 border-border-input bg-surface text-sm font-bold text-navy hover:bg-cream-dark"
 							>
-								Edit
+								{tr('edit')}
 							</a>
 							{#if product.is_archived}
 								<form
@@ -446,18 +454,18 @@
 									<button
 										type="submit"
 										disabled={restoringId === product.id}
-										class="min-h-[44px] w-full rounded-lg border border-sage/40 bg-sage-tint text-xs font-medium text-sage-ink hover:bg-sage/20 disabled:opacity-50"
+										class="min-h-[48px] w-full rounded-xl border-2 border-sage/50 bg-sage-tint text-sm font-bold text-sage-ink hover:bg-sage/20 disabled:opacity-50"
 									>
-										{restoringId === product.id ? 'Restoring...' : 'Restore'}
+										{restoringId === product.id ? tr('restoring') : tr('restore')}
 									</button>
 								</form>
 							{:else}
 								<button
 									type="button"
 									onclick={() => openArchiveDialog(product)}
-									class="min-h-[44px] flex-1 rounded-lg border border-terracotta/40 bg-surface text-xs font-medium text-terracotta-ink hover:bg-terracotta-tint"
+									class="min-h-[48px] flex-1 rounded-xl border-2 border-terracotta/50 bg-surface text-sm font-bold text-terracotta-ink hover:bg-terracotta-tint"
 								>
-									Archive
+									{tr('archive')}
 								</button>
 							{/if}
 						</div>
@@ -466,40 +474,39 @@
 			{/each}
 		</div>
 
-		<!-- Pagination -->
 		{#if data.totalPages > 1}
 			<div class="flex items-center justify-between border-t border-border-warm pt-4 text-sm">
-				<span class="text-ink-muted tabular-nums">
-					Page {data.page} of {data.totalPages}
+				<span class="font-medium text-ink-muted tabular-nums">
+					{tr('pageOf')} {data.page} {tr('ofWord')} {data.totalPages}
 				</span>
 				<div class="flex gap-2">
 					{#if data.page > 1}
 						<a
 							href={buildUrl({ page: data.page - 1 })}
-							class="inline-flex min-h-[44px] items-center rounded-lg border border-border-input bg-surface px-3.5 py-2 font-medium text-navy hover:bg-cream-dark"
+							class="inline-flex min-h-[48px] items-center rounded-xl border-2 border-border-input bg-surface px-4 py-2 font-semibold text-navy hover:bg-cream-dark"
 						>
-							Previous
+							{tr('previous')}
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-border-warm bg-cream-dark/70 px-3.5 py-2 text-ink-muted/70"
+							class="inline-flex min-h-[48px] cursor-not-allowed items-center rounded-xl border border-border-warm bg-cream-dark/70 px-4 py-2 text-ink-muted/70"
 						>
-							Previous
+							{tr('previous')}
 						</span>
 					{/if}
 
 					{#if data.page < data.totalPages}
 						<a
 							href={buildUrl({ page: data.page + 1 })}
-							class="inline-flex min-h-[44px] items-center rounded-lg border border-border-input bg-surface px-3.5 py-2 font-medium text-navy hover:bg-cream-dark"
+							class="inline-flex min-h-[48px] items-center rounded-xl border-2 border-border-input bg-surface px-4 py-2 font-semibold text-navy hover:bg-cream-dark"
 						>
-							Next
+							{tr('next')}
 						</a>
 					{:else}
 						<span
-							class="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-lg border border-border-warm bg-cream-dark/70 px-3.5 py-2 text-ink-muted/70"
+							class="inline-flex min-h-[48px] cursor-not-allowed items-center rounded-xl border border-border-warm bg-cream-dark/70 px-4 py-2 text-ink-muted/70"
 						>
-							Next
+							{tr('next')}
 						</span>
 					{/if}
 				</div>
@@ -528,11 +535,9 @@
 
 <ConfirmDialog
 	bind:open={dialogOpen}
-	title="Archive product?"
-	description={archiveTarget
-		? `Archive "${archiveTarget.name}" (${archiveTarget.sku})? It will be hidden from the active list and can be restored anytime.`
-		: ''}
-	confirmLabel="Archive"
+	title={tr('archiveDialogTitle')}
+	description={archiveTarget ? `"${archiveTarget.name}" — ${tr('archiveDialogDesc')}` : ''}
+	confirmLabel={tr('archive')}
 	pending={archiving}
 	onConfirm={confirmArchive}
 />

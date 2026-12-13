@@ -1,7 +1,7 @@
 {
-	"name": "Hardware Inventory Demo",
-	"short_name": "Inventory",
-	"description": "Mobile-first inventory management for small shops",
+	"name": "Kerala Kitchen Stock",
+	"short_name": "Kitchen Stock",
+	"description": "Simple kitchen & store stock tracker for small Kerala restaurants",
 	"start_url": "/dashboard",
 	"scope": "/",
 	"display": "standalone",

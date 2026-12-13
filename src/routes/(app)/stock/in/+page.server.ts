@@ -24,6 +24,7 @@ export const actions: Actions = {
 			product_id: String(formData.get('product_id') ?? ''),
 			quantity: String(formData.get('quantity') ?? ''),
 			reason: String(formData.get('reason') ?? 'purchase'),
+			use_before: String(formData.get('use_before') ?? ''),
 			supplier: String(formData.get('supplier') ?? ''),
 			note: String(formData.get('note') ?? '')
 		};
@@ -48,7 +49,8 @@ export const actions: Actions = {
 			p_quantity: parsed.data.quantity,
 			p_reason: parsed.data.reason,
 			p_note: parsed.data.note,
-			p_supplier: parsed.data.supplier
+			p_supplier: parsed.data.supplier,
+			p_use_before: parsed.data.use_before
 		});
 
 		if (error) {
@@ -60,7 +62,7 @@ export const actions: Actions = {
 
 		return {
 			success: true,
-			movement: result as { current_stock?: number; quantity?: number }
+			movement: result as { current_stock?: number; quantity?: number; use_before?: string | null }
 		};
 	}
 };

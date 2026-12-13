@@ -1,11 +1,14 @@
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/auth';
+import { formatMovementReason } from '#lib/schemas/stock';
 import {
 	formatCsvRow,
 	formatUtcDate,
 	getCurrentStockReport,
 	getLowStockReport,
 	getTopMovingItems,
+	getVarianceReport,
+	getWastageReport,
 	parseReportFilters,
 	streamMovementsBatches,
 	type ExportReportType
@@ -18,11 +21,13 @@ export const GET: RequestHandler = async (event) => {
 		rawReport === 'low-stock' ||
 		rawReport === 'movements' ||
 		rawReport === 'top-moving' ||
+		rawReport === 'wastage' ||
+		rawReport === 'variance' ||
 		rawReport === 'current-stock'
 			? rawReport
 			: 'current-stock';
 
-	const filters = parseReportFilters(event.url.searchParams);
+	const filters = parseReportFilters(event.url.searchParams, report === 'top-moving' ? 'movements' : report);
 	const today = formatUtcDate(new Date());
 	const filename = `${report}-report-${today}.csv`;
 
@@ -38,33 +43,32 @@ export const GET: RequestHandler = async (event) => {
 						filters.category
 					);
 					const headers = isAdmin
-						? ['Name', 'SKU', 'Category', 'Stock', 'Unit', 'Cost Price', 'Stock Value']
-						: ['Name', 'SKU', 'Category', 'Stock', 'Unit'];
+						? ['Item', 'Category', 'Stock', 'Unit', 'Price Per Unit', 'Stock Value']
+						: ['Item', 'Category', 'Stock', 'Unit'];
 					controller.enqueue(encoder.encode(formatCsvRow(headers)));
 
 					for (const r of rows) {
 						const line = isAdmin
-							? [r.name, r.sku, r.category_name, r.current_stock, r.unit, r.cost_price, r.stock_value]
-							: [r.name, r.sku, r.category_name, r.current_stock, r.unit];
+							? [r.name, r.category_name, r.current_stock, r.unit, r.cost_price, r.stock_value]
+							: [r.name, r.category_name, r.current_stock, r.unit];
 						controller.enqueue(encoder.encode(formatCsvRow(line)));
 					}
 
 					const totalRow = isAdmin
-						? ['TOTAL', '', `${rows.length} items`, '', '', '', totalStockValue]
-						: ['TOTAL', '', `${rows.length} items`, '', ''];
+						? ['TOTAL', `${rows.length} items`, '', '', '', totalStockValue]
+						: ['TOTAL', `${rows.length} items`, '', ''];
 					controller.enqueue(encoder.encode(formatCsvRow(totalRow)));
 				} else if (report === 'low-stock') {
 					const rows = await getLowStockReport(supabase);
 					controller.enqueue(
 						encoder.encode(
 							formatCsvRow([
-								'Name',
-								'SKU',
+								'Item',
 								'Category',
 								'Current Stock',
 								'Unit',
-								'Threshold',
-								'Below By'
+								'Alert At',
+								'Short By'
 							])
 						)
 					);
@@ -73,7 +77,6 @@ export const GET: RequestHandler = async (event) => {
 							encoder.encode(
 								formatCsvRow([
 									r.name,
-									r.sku,
 									r.category_name,
 									r.current_stock,
 									r.unit,
@@ -89,13 +92,12 @@ export const GET: RequestHandler = async (event) => {
 						encoder.encode(
 							formatCsvRow([
 								'Rank',
-								'Product',
-								'SKU',
+								'Item',
 								'Category',
-								'Total Out',
+								'Total Used',
 								'Unit',
 								'Current Stock',
-								'Movements'
+								'Entries'
 							])
 						)
 					);
@@ -105,7 +107,6 @@ export const GET: RequestHandler = async (event) => {
 								formatCsvRow([
 									idx + 1,
 									item.name,
-									item.sku,
 									item.category_name,
 									item.total_out,
 									item.unit,
@@ -115,18 +116,112 @@ export const GET: RequestHandler = async (event) => {
 							)
 						);
 					});
+				} else if (report === 'wastage') {
+					const wastage = await getWastageReport(supabase, isAdmin, filters);
+					controller.enqueue(encoder.encode(formatCsvRow(['MONTHLY WASTAGE SUMMARY'])));
+					const monthHeaders = isAdmin
+						? ['Month', 'Entries', 'Quantities Wasted', 'Value Wasted (INR)']
+						: ['Month', 'Entries', 'Quantities Wasted'];
+					controller.enqueue(encoder.encode(formatCsvRow(monthHeaders)));
+					for (const m of wastage.byMonth) {
+						const qtySummary = m.unit_totals.map((u) => `${u.quantity} ${u.unit}`).join('; ');
+						const row = isAdmin
+							? [m.month, m.movement_count, qtySummary, m.total_value]
+							: [m.month, m.movement_count, qtySummary];
+						controller.enqueue(encoder.encode(formatCsvRow(row)));
+					}
+
+					controller.enqueue(encoder.encode(formatCsvRow([])));
+					controller.enqueue(encoder.encode(formatCsvRow(['WASTAGE BY ITEM'])));
+					const itemHeaders = isAdmin
+						? ['Item', 'Category', 'Quantity Wasted', 'Unit', 'Entries', 'Price Per Unit', 'Value Wasted (INR)']
+						: ['Item', 'Category', 'Quantity Wasted', 'Unit', 'Entries'];
+					controller.enqueue(encoder.encode(formatCsvRow(itemHeaders)));
+					for (const item of wastage.byItem) {
+						const row = isAdmin
+							? [
+									item.name,
+									item.category_name,
+									item.total_quantity,
+									item.unit,
+									item.movement_count,
+									item.cost_price,
+									item.total_value
+								]
+							: [item.name, item.category_name, item.total_quantity, item.unit, item.movement_count];
+						controller.enqueue(encoder.encode(formatCsvRow(row)));
+					}
+					if (isAdmin) {
+						controller.enqueue(
+							encoder.encode(
+								formatCsvRow(['TOTAL', '', '', '', wastage.totalEntries, '', wastage.totalValue])
+							)
+						);
+					}
+				} else if (report === 'variance') {
+					const variance = await getVarianceReport(supabase, isAdmin, filters);
+					controller.enqueue(encoder.encode(formatCsvRow(['STOCK VARIANCE BY DAY'])));
+					const dayHeaders = isAdmin
+						? ['Day', 'Adjustments', 'Missing', 'Extra', 'Net Value (INR)']
+						: ['Day', 'Adjustments', 'Missing', 'Extra'];
+					controller.enqueue(encoder.encode(formatCsvRow(dayHeaders)));
+					for (const d of variance.byDay) {
+						const missStr = d.missing_units.map((u) => `${u.quantity} ${u.unit}`).join('; ') || '—';
+						const extraStr = d.extra_units.map((u) => `${u.quantity} ${u.unit}`).join('; ') || '—';
+						const row = isAdmin
+							? [d.day, d.entry_count, missStr, extraStr, d.net_value]
+							: [d.day, d.entry_count, missStr, extraStr];
+						controller.enqueue(encoder.encode(formatCsvRow(row)));
+					}
+
+					controller.enqueue(encoder.encode(formatCsvRow([])));
+					controller.enqueue(encoder.encode(formatCsvRow(['STOCK VARIANCE BY ITEM'])));
+					const itemHeaders = isAdmin
+						? ['Item', 'Category', 'Adjustments', 'Missing Qty', 'Extra Qty', 'Net Diff', 'Unit', 'Net Value (INR)']
+						: ['Item', 'Category', 'Adjustments', 'Missing Qty', 'Extra Qty', 'Net Diff', 'Unit'];
+					controller.enqueue(encoder.encode(formatCsvRow(itemHeaders)));
+					for (const item of variance.byItem) {
+						const row = isAdmin
+							? [
+									item.name,
+									item.category_name,
+									item.entry_count,
+									item.missing_qty,
+									item.extra_qty,
+									item.net_qty,
+									item.unit,
+									item.net_value
+								]
+							: [
+									item.name,
+									item.category_name,
+									item.entry_count,
+									item.missing_qty,
+									item.extra_qty,
+									item.net_qty,
+									item.unit
+								];
+						controller.enqueue(encoder.encode(formatCsvRow(row)));
+					}
+					if (isAdmin) {
+						controller.enqueue(
+							encoder.encode(
+								formatCsvRow(['TOTAL', '', variance.totalEntries, '', '', '', '', variance.netValue])
+							)
+						);
+					}
 				} else {
 					controller.enqueue(
 						encoder.encode(
 							formatCsvRow([
 								'Date',
-								'Product',
-								'SKU',
+								'Item',
 								'Category',
 								'Type',
 								'Quantity',
 								'Unit',
 								'Reason',
+								'Use Before',
 								'Supplier',
 								'Note',
 								'Recorded By'
@@ -144,12 +239,12 @@ export const GET: RequestHandler = async (event) => {
 									formatCsvRow([
 										m.created_at,
 										m.product_name,
-										m.sku,
 										m.category_name,
 										m.type,
 										m.quantity,
 										m.unit,
-										m.reason,
+										formatMovementReason(m.reason),
+										m.use_before ?? '',
 										m.supplier ?? '',
 										m.note ?? '',
 										m.actor
@@ -164,9 +259,9 @@ export const GET: RequestHandler = async (event) => {
 								'TOTALS',
 								'',
 								'',
-								'',
 								'in / out',
 								`+${Math.round(totalIn * 1000) / 1000} / -${Math.round(totalOut * 1000) / 1000}`,
+								'',
 								'',
 								'',
 								'',

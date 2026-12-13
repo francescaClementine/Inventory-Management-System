@@ -2,15 +2,19 @@ import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { requireAuth } from '#lib/server/auth';
 import { stockOutSchema } from '#lib/schemas/stock';
-import { getActiveProducts } from '#lib/server/stock';
+import { getActiveProducts, getOpenStockBatches } from '#lib/server/stock';
 
 export const load: PageServerLoad = async (event) => {
 	const { supabase } = await requireAuth(event);
-	const products = await getActiveProducts(supabase);
+	const [products, batches] = await Promise.all([
+		getActiveProducts(supabase),
+		getOpenStockBatches(supabase)
+	]);
 	const preselectedId = event.url.searchParams.get('product') ?? '';
 
 	return {
 		products,
+		batches,
 		preselectedId: products.some((p) => p.id === preselectedId) ? preselectedId : ''
 	};
 };
@@ -23,7 +27,7 @@ export const actions: Actions = {
 		const raw = {
 			product_id: String(formData.get('product_id') ?? ''),
 			quantity: String(formData.get('quantity') ?? ''),
-			reason: String(formData.get('reason') ?? 'sale'),
+			reason: String(formData.get('reason') ?? 'used_in_kitchen'),
 			note: String(formData.get('note') ?? '')
 		};
 
@@ -47,7 +51,8 @@ export const actions: Actions = {
 			p_quantity: parsed.data.quantity,
 			p_reason: parsed.data.reason,
 			p_note: parsed.data.note,
-			p_supplier: null
+			p_supplier: null,
+			p_use_before: null
 		});
 
 		if (error) {

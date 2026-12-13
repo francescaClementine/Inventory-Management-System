@@ -1,94 +1,108 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { ProductUnit } from '#lib/schemas/product';
+import type { MovementReason } from '#lib/schemas/stock';
 
 export const DEMO_ADMIN_EMAIL = 'admin@demo.com';
 export const DEMO_STAFF_EMAIL = 'staff@demo.com';
 export const DEMO_PASSWORD = 'Demo@1234';
 
-interface SeedProductSpec {
+interface SeedItemSpec {
 	name: string;
 	sku: string;
 	category: string;
-	unit: 'pcs' | 'kg' | 'm';
+	unit: ProductUnit;
 	cost_price: number;
-	selling_price: number;
 	low_stock_threshold: number;
 	supplier: string;
 	initialStock: number;
+	shelfLifeDays?: number;
 	targetLow?: boolean;
 }
 
 const CATEGORIES = [
-	'Fasteners & Nails',
-	'Plumbing & PVC Pipes',
-	'Electrical & Cables',
-	'Paints & Primers',
-	'Hand Tools',
-	'Power Tools & Abrasives',
-	'Adhesives & Sealants'
+	'Rice and Grains',
+	'Spices',
+	'Oil and Coconut',
+	'Fish and Meat',
+	'Vegetables and Greens',
+	'Dairy and Eggs',
+	'Beverages',
+	'Cleaning and Gas',
+	'Packaging'
 ] as const;
 
-const PRODUCTS: SeedProductSpec[] = [
-	// Fasteners & Nails (8)
-	{ name: 'MS Wire Nails 2 inch', sku: 'FST-WN2-KG', category: 'Fasteners & Nails', unit: 'kg', cost_price: 95, selling_price: 130, low_stock_threshold: 15, supplier: 'Bharat Fasteners', initialStock: 65 },
-	{ name: 'MS Wire Nails 3 inch', sku: 'FST-WN3-KG', category: 'Fasteners & Nails', unit: 'kg', cost_price: 92, selling_price: 125, low_stock_threshold: 15, supplier: 'Bharat Fasteners', initialStock: 55 },
-	{ name: 'Drywall Screws 38mm Black', sku: 'FST-DWS38', category: 'Fasteners & Nails', unit: 'pcs', cost_price: 1.2, selling_price: 2.0, low_stock_threshold: 250, supplier: 'Bharat Fasteners', initialStock: 1200 },
-	{ name: 'Self-Tapping Wood Screws 50mm', sku: 'FST-WDS50', category: 'Fasteners & Nails', unit: 'pcs', cost_price: 2.1, selling_price: 3.5, low_stock_threshold: 200, supplier: 'Bharat Fasteners', initialStock: 900 },
-	{ name: 'GI Hex Bolt & Nut M10x50', sku: 'FST-HBM10', category: 'Fasteners & Nails', unit: 'pcs', cost_price: 12, selling_price: 18, low_stock_threshold: 60, supplier: 'Unbrako Depot', initialStock: 240, targetLow: true },
-	{ name: 'Sleeve Anchor Fastener M8', sku: 'FST-ANC8', category: 'Fasteners & Nails', unit: 'pcs', cost_price: 14, selling_price: 22, low_stock_threshold: 50, supplier: 'Unbrako Depot', initialStock: 220 },
-	{ name: 'Brass Wood Screws 25mm', sku: 'FST-BRS25', category: 'Fasteners & Nails', unit: 'pcs', cost_price: 3.5, selling_price: 6.0, low_stock_threshold: 100, supplier: 'Bharat Fasteners', initialStock: 420 },
-	{ name: 'GI Roofing Washers', sku: 'FST-WSH-KG', category: 'Fasteners & Nails', unit: 'kg', cost_price: 115, selling_price: 155, low_stock_threshold: 10, supplier: 'Bharat Fasteners', initialStock: 35 },
+const ITEMS: SeedItemSpec[] = [
+	// Rice and Grains (6)
+	{ name: 'Palakkadan Matta Rice', sku: 'RICE-MATTA', category: 'Rice and Grains', unit: 'kg', cost_price: 68, low_stock_threshold: 25, supplier: 'Kalady Rice Mill', initialStock: 110, shelfLifeDays: 180 },
+	{ name: 'Ponni Raw Rice', sku: 'RICE-PONNI', category: 'Rice and Grains', unit: 'kg', cost_price: 62, low_stock_threshold: 20, supplier: 'Kalady Rice Mill', initialStock: 85, shelfLifeDays: 180 },
+	{ name: 'Jeerakasala Biryani Rice', sku: 'RICE-JEERA', category: 'Rice and Grains', unit: 'kg', cost_price: 145, low_stock_threshold: 10, supplier: 'Malabar Grain Traders', initialStock: 40, shelfLifeDays: 180, targetLow: true },
+	{ name: 'Appam Rice Flour', sku: 'GRN-APPAM', category: 'Rice and Grains', unit: 'packet', cost_price: 75, low_stock_threshold: 12, supplier: 'Nirapara Wholesale', initialStock: 45, shelfLifeDays: 90 },
+	{ name: 'Puttu Podi (Roasted Rice Flour)', sku: 'GRN-PUTTU', category: 'Rice and Grains', unit: 'packet', cost_price: 72, low_stock_threshold: 10, supplier: 'Nirapara Wholesale', initialStock: 38, shelfLifeDays: 90 },
+	{ name: 'Whole Black Urad Dal', sku: 'GRN-URAD', category: 'Rice and Grains', unit: 'kg', cost_price: 135, low_stock_threshold: 8, supplier: 'Palayam Provision Co.', initialStock: 30, shelfLifeDays: 180 },
 
-	// Plumbing & PVC Pipes (7)
-	{ name: 'UPVC Pipe 1 inch Sch-40', sku: 'PLB-PVC1-M', category: 'Plumbing & PVC Pipes', unit: 'm', cost_price: 78, selling_price: 110, low_stock_threshold: 30, supplier: 'Astral Pipes Dist.', initialStock: 140 },
-	{ name: 'UPVC Pipe 2 inch Sch-40', sku: 'PLB-PVC2-M', category: 'Plumbing & PVC Pipes', unit: 'm', cost_price: 165, selling_price: 220, low_stock_threshold: 24, supplier: 'Astral Pipes Dist.', initialStock: 96 },
-	{ name: 'CPVC Hot Water Pipe 3/4 inch', sku: 'PLB-CPVC34-M', category: 'Plumbing & PVC Pipes', unit: 'm', cost_price: 92, selling_price: 130, low_stock_threshold: 25, supplier: 'Astral Pipes Dist.', initialStock: 110, targetLow: true },
-	{ name: 'PVC Elbow 90deg 1 inch', sku: 'PLB-ELB1', category: 'Plumbing & PVC Pipes', unit: 'pcs', cost_price: 18, selling_price: 30, low_stock_threshold: 40, supplier: 'Finolex Agency', initialStock: 160 },
-	{ name: 'Brass Ball Valve 1 inch', sku: 'PLB-BV1', category: 'Plumbing & PVC Pipes', unit: 'pcs', cost_price: 340, selling_price: 460, low_stock_threshold: 10, supplier: 'Zoloto Valves', initialStock: 38 },
-	{ name: 'PTFE Thread Seal Tape 12m', sku: 'PLB-PTFE', category: 'Plumbing & PVC Pipes', unit: 'pcs', cost_price: 14, selling_price: 25, low_stock_threshold: 50, supplier: 'Finolex Agency', initialStock: 180 },
-	{ name: 'PVC Solvent Cement 250ml', sku: 'PLB-SOL250', category: 'Plumbing & PVC Pipes', unit: 'pcs', cost_price: 135, selling_price: 185, low_stock_threshold: 12, supplier: 'Astral Pipes Dist.', initialStock: 42 },
+	// Spices (7)
+	{ name: 'Kudampuli (Malabar Tamarind)', sku: 'SPC-KUDAM', category: 'Spices', unit: 'kg', cost_price: 420, low_stock_threshold: 2, supplier: 'Kottayam Spice Mart', initialStock: 8, shelfLifeDays: 365, targetLow: true },
+	{ name: 'Tellicherry Black Pepper', sku: 'SPC-PEPPER', category: 'Spices', unit: 'kg', cost_price: 680, low_stock_threshold: 2, supplier: 'Wayanad Spice Depot', initialStock: 7, shelfLifeDays: 365 },
+	{ name: 'Green Cardamom', sku: 'SPC-CARD', category: 'Spices', unit: 'g', cost_price: 2.4, low_stock_threshold: 250, supplier: 'Idukki Cardamom Hub', initialStock: 900, shelfLifeDays: 180 },
+	{ name: 'Turmeric Powder', sku: 'SPC-TURM', category: 'Spices', unit: 'kg', cost_price: 240, low_stock_threshold: 3, supplier: 'Kottayam Spice Mart', initialStock: 12, shelfLifeDays: 180 },
+	{ name: 'Kashmiri Chilli Powder', sku: 'SPC-CHILLI', category: 'Spices', unit: 'kg', cost_price: 360, low_stock_threshold: 4, supplier: 'Kottayam Spice Mart', initialStock: 15, shelfLifeDays: 180 },
+	{ name: 'Coriander Powder', sku: 'SPC-CORI', category: 'Spices', unit: 'kg', cost_price: 190, low_stock_threshold: 4, supplier: 'Kottayam Spice Mart', initialStock: 14, shelfLifeDays: 180 },
+	{ name: 'Mustard Seeds', sku: 'SPC-MUST', category: 'Spices', unit: 'kg', cost_price: 115, low_stock_threshold: 3, supplier: 'Palayam Provision Co.', initialStock: 10, shelfLifeDays: 365 },
 
-	// Electrical & Cables (7)
-	{ name: 'FR Copper Wire 1.5 sq mm', sku: 'ELC-FR15-M', category: 'Electrical & Cables', unit: 'm', cost_price: 18, selling_price: 26, low_stock_threshold: 90, supplier: 'Polycab Distributors', initialStock: 450 },
-	{ name: 'FR Copper Wire 2.5 sq mm', sku: 'ELC-FR25-M', category: 'Electrical & Cables', unit: 'm', cost_price: 29, selling_price: 40, low_stock_threshold: 90, supplier: 'Polycab Distributors', initialStock: 360, targetLow: true },
-	{ name: '3-Core Flexible Cable 4 sq mm', sku: 'ELC-3C40-M', category: 'Electrical & Cables', unit: 'm', cost_price: 112, selling_price: 150, low_stock_threshold: 40, supplier: 'Havells Hub', initialStock: 150 },
-	{ name: 'Modular 1-Way Switch 6A', sku: 'ELC-SW6A', category: 'Electrical & Cables', unit: 'pcs', cost_price: 32, selling_price: 48, low_stock_threshold: 40, supplier: 'Anchor Electricals', initialStock: 170 },
-	{ name: 'Modular Power Socket 16A', sku: 'ELC-SK16A', category: 'Electrical & Cables', unit: 'pcs', cost_price: 88, selling_price: 125, low_stock_threshold: 25, supplier: 'Anchor Electricals', initialStock: 95 },
-	{ name: 'PVC Electrical Conduit 20mm', sku: 'ELC-CND20-M', category: 'Electrical & Cables', unit: 'm', cost_price: 24, selling_price: 36, low_stock_threshold: 50, supplier: 'Havells Hub', initialStock: 210 },
-	{ name: 'MCB Single Pole 16A C-Curve', sku: 'ELC-MCB16', category: 'Electrical & Cables', unit: 'pcs', cost_price: 145, selling_price: 210, low_stock_threshold: 15, supplier: 'Havells Hub', initialStock: 55 },
+	// Oil and Coconut (5)
+	{ name: 'Pure Coconut Oil', sku: 'OIL-COCO', category: 'Oil and Coconut', unit: 'litre', cost_price: 265, low_stock_threshold: 15, supplier: 'Kera Mill Co.', initialStock: 60, shelfLifeDays: 180, targetLow: true },
+	{ name: 'Grated Coconut', sku: 'COC-GRAT', category: 'Oil and Coconut', unit: 'kg', cost_price: 95, low_stock_threshold: 10, supplier: 'Thrissur Coconut Traders', initialStock: 38, shelfLifeDays: 2 },
+	{ name: 'Whole Coconut', sku: 'COC-WHOL', category: 'Oil and Coconut', unit: 'pcs', cost_price: 36, low_stock_threshold: 30, supplier: 'Thrissur Coconut Traders', initialStock: 110, shelfLifeDays: 21 },
+	{ name: 'Sunflower Cooking Oil', sku: 'OIL-SUNF', category: 'Oil and Coconut', unit: 'litre', cost_price: 142, low_stock_threshold: 15, supplier: 'Palayam Provision Co.', initialStock: 55, shelfLifeDays: 180 },
+	{ name: 'Pure Cow Ghee', sku: 'OIL-GHEE', category: 'Oil and Coconut', unit: 'ml', cost_price: 0.68, low_stock_threshold: 1500, supplier: 'Milma Dairy Depot', initialStock: 5000, shelfLifeDays: 120 },
 
-	// Paints & Primers (7)
-	{ name: 'Exterior Weathercoat White 4L', sku: 'PNT-EXTW-4L', category: 'Paints & Primers', unit: 'pcs', cost_price: 980, selling_price: 1290, low_stock_threshold: 6, supplier: 'Asian Paints Depot', initialStock: 26 },
-	{ name: 'Interior Matte Ivory 4L', sku: 'PNT-INTI-4L', category: 'Paints & Primers', unit: 'pcs', cost_price: 860, selling_price: 1150, low_stock_threshold: 6, supplier: 'Asian Paints Depot', initialStock: 24 },
-	{ name: 'Red Oxide Metal Primer 1L', sku: 'PNT-PRM1L', category: 'Paints & Primers', unit: 'pcs', cost_price: 210, selling_price: 290, low_stock_threshold: 10, supplier: 'Berger Supply', initialStock: 38, targetLow: true },
-	{ name: 'Clear PU Wood Varnish 1L', sku: 'PNT-VRN1L', category: 'Paints & Primers', unit: 'pcs', cost_price: 340, selling_price: 460, low_stock_threshold: 8, supplier: 'Berger Supply', initialStock: 30 },
-	{ name: 'Synthetic Enamel Gloss Black 1L', sku: 'PNT-ENB1L', category: 'Paints & Primers', unit: 'pcs', cost_price: 245, selling_price: 330, low_stock_threshold: 8, supplier: 'Asian Paints Depot', initialStock: 32 },
-	{ name: 'Mineral Turpentine Thinner 1L', sku: 'PNT-MTT1L', category: 'Paints & Primers', unit: 'pcs', cost_price: 115, selling_price: 160, low_stock_threshold: 12, supplier: 'Berger Supply', initialStock: 48 },
-	{ name: 'Acrylic Wall Putty 20kg Bag', sku: 'PNT-PTY20', category: 'Paints & Primers', unit: 'pcs', cost_price: 540, selling_price: 720, low_stock_threshold: 10, supplier: 'Birla White Agency', initialStock: 40 },
+	// Fish and Meat (7)
+	{ name: 'Mathi (Indian Sardine)', sku: 'FSH-MATHI', category: 'Fish and Meat', unit: 'kg', cost_price: 190, low_stock_threshold: 6, supplier: 'Chombala Fish Harbour', initialStock: 22, shelfLifeDays: 2 },
+	{ name: 'Ayala (Indian Mackerel)', sku: 'FSH-AYALA', category: 'Fish and Meat', unit: 'kg', cost_price: 280, low_stock_threshold: 6, supplier: 'Chombala Fish Harbour', initialStock: 24, shelfLifeDays: 2, targetLow: true },
+	{ name: 'Neymeen (King Fish)', sku: 'FSH-NEYM', category: 'Fish and Meat', unit: 'kg', cost_price: 780, low_stock_threshold: 4, supplier: 'Chombala Fish Harbour', initialStock: 14, shelfLifeDays: 2 },
+	{ name: 'Broiler Chicken Curry Cut', sku: 'MET-CHCK', category: 'Fish and Meat', unit: 'kg', cost_price: 215, low_stock_threshold: 12, supplier: 'Ernakulam Poultry Farm', initialStock: 45, shelfLifeDays: 3 },
+	{ name: 'Beef Boneless', sku: 'MET-BEEF', category: 'Fish and Meat', unit: 'kg', cost_price: 440, low_stock_threshold: 10, supplier: 'Aluva Meat Mart', initialStock: 35, shelfLifeDays: 3 },
+	{ name: 'Karimeen (Pearl Spot)', sku: 'FSH-KARI', category: 'Fish and Meat', unit: 'kg', cost_price: 560, low_stock_threshold: 4, supplier: 'Kumarakom Catch', initialStock: 14, shelfLifeDays: 2 },
+	{ name: 'Prawns Cleaned', sku: 'FSH-PRWN', category: 'Fish and Meat', unit: 'kg', cost_price: 490, low_stock_threshold: 5, supplier: 'Chombala Fish Harbour', initialStock: 18, shelfLifeDays: 3 },
 
-	// Hand Tools (7)
-	{ name: 'Tubular Claw Hammer 500g', sku: 'HTL-CH500', category: 'Hand Tools', unit: 'pcs', cost_price: 220, selling_price: 320, low_stock_threshold: 8, supplier: 'Taparia Tools Co.', initialStock: 28 },
-	{ name: 'Adjustable Spanner 10 inch', sku: 'HTL-SPN10', category: 'Hand Tools', unit: 'pcs', cost_price: 260, selling_price: 375, low_stock_threshold: 8, supplier: 'Taparia Tools Co.', initialStock: 25 },
-	{ name: 'Insulated Combination Pliers 8 inch', sku: 'HTL-PLR8', category: 'Hand Tools', unit: 'pcs', cost_price: 185, selling_price: 270, low_stock_threshold: 10, supplier: 'Taparia Tools Co.', initialStock: 34 },
-	{ name: '2-in-1 Screwdriver Tester Set', sku: 'HTL-SCR2', category: 'Hand Tools', unit: 'pcs', cost_price: 95, selling_price: 145, low_stock_threshold: 12, supplier: 'Stanley Hardware', initialStock: 45 },
-	{ name: 'Heavy Duty Hacksaw Frame 12 inch', sku: 'HTL-HSW12', category: 'Hand Tools', unit: 'pcs', cost_price: 210, selling_price: 310, low_stock_threshold: 6, supplier: 'Stanley Hardware', initialStock: 22 },
-	{ name: 'Steel Measuring Tape 5m', sku: 'HTL-MT5M', category: 'Hand Tools', unit: 'pcs', cost_price: 110, selling_price: 165, low_stock_threshold: 10, supplier: 'Freemans Tools', initialStock: 36 },
-	{ name: 'Aluminium Spirit Level 24 inch', sku: 'HTL-SPL24', category: 'Hand Tools', unit: 'pcs', cost_price: 320, selling_price: 450, low_stock_threshold: 5, supplier: 'Freemans Tools', initialStock: 18 },
+	// Vegetables and Greens (9)
+	{ name: 'Fresh Curry Leaves', sku: 'VEG-CURRY', category: 'Vegetables and Greens', unit: 'bunch', cost_price: 25, low_stock_threshold: 8, supplier: 'Chalai Veg Market', initialStock: 32, shelfLifeDays: 3, targetLow: true },
+	{ name: 'Small Shallots (Cheriya Ulli)', sku: 'VEG-SHAL', category: 'Vegetables and Greens', unit: 'kg', cost_price: 85, low_stock_threshold: 10, supplier: 'Chalai Veg Market', initialStock: 40, shelfLifeDays: 14 },
+	{ name: 'Big Onion', sku: 'VEG-ONION', category: 'Vegetables and Greens', unit: 'kg', cost_price: 44, low_stock_threshold: 20, supplier: 'Chalai Veg Market', initialStock: 75, shelfLifeDays: 21 },
+	{ name: 'Green Chilli', sku: 'VEG-GCHL', category: 'Vegetables and Greens', unit: 'kg', cost_price: 95, low_stock_threshold: 3, supplier: 'Chalai Veg Market', initialStock: 12, shelfLifeDays: 5 },
+	{ name: 'Fresh Ginger', sku: 'VEG-GING', category: 'Vegetables and Greens', unit: 'kg', cost_price: 130, low_stock_threshold: 4, supplier: 'Wayanad Spice Depot', initialStock: 15, shelfLifeDays: 14 },
+	{ name: 'Garlic', sku: 'VEG-GARL', category: 'Vegetables and Greens', unit: 'kg', cost_price: 210, low_stock_threshold: 4, supplier: 'Chalai Veg Market', initialStock: 14, shelfLifeDays: 30 },
+	{ name: 'Nendran Banana', sku: 'VEG-NEND', category: 'Vegetables and Greens', unit: 'kg', cost_price: 68, low_stock_threshold: 8, supplier: 'Thrissur Fruit Hub', initialStock: 30, shelfLifeDays: 5 },
+	{ name: 'Fresh Coriander Leaves', sku: 'VEG-CORL', category: 'Vegetables and Greens', unit: 'bunch', cost_price: 20, low_stock_threshold: 6, supplier: 'Chalai Veg Market', initialStock: 22, shelfLifeDays: 2 },
+	{ name: 'Tomatoes', sku: 'VEG-TOMA', category: 'Vegetables and Greens', unit: 'kg', cost_price: 48, low_stock_threshold: 10, supplier: 'Chalai Veg Market', initialStock: 38, shelfLifeDays: 5 },
 
-	// Power Tools & Abrasives (6)
-	{ name: 'Angle Grinder 4 inch 850W', sku: 'PTL-AG4', category: 'Power Tools & Abrasives', unit: 'pcs', cost_price: 1850, selling_price: 2450, low_stock_threshold: 4, supplier: 'Bosch Hardware Supply', initialStock: 14 },
-	{ name: 'SDS Masonry Drill Bit 8mm', sku: 'PTL-MDB8', category: 'Power Tools & Abrasives', unit: 'pcs', cost_price: 85, selling_price: 130, low_stock_threshold: 15, supplier: 'Bosch Hardware Supply', initialStock: 50 },
-	{ name: 'Metal Cutting Disc 4 inch', sku: 'PTL-MCD4', category: 'Power Tools & Abrasives', unit: 'pcs', cost_price: 22, selling_price: 35, low_stock_threshold: 40, supplier: 'Norton Abrasives', initialStock: 180, targetLow: true },
-	{ name: 'Waterproof Sandpaper 120 Grit', sku: 'PTL-SP120', category: 'Power Tools & Abrasives', unit: 'pcs', cost_price: 12, selling_price: 20, low_stock_threshold: 50, supplier: 'Norton Abrasives', initialStock: 220 },
-	{ name: 'TCT Wood Circular Blade 7 inch', sku: 'PTL-WCB7', category: 'Power Tools & Abrasives', unit: 'pcs', cost_price: 390, selling_price: 540, low_stock_threshold: 5, supplier: 'Bosch Hardware Supply', initialStock: 18 },
-	{ name: 'Zirconia Flap Disc 4 inch', sku: 'PTL-FLP4', category: 'Power Tools & Abrasives', unit: 'pcs', cost_price: 48, selling_price: 75, low_stock_threshold: 20, supplier: 'Norton Abrasives', initialStock: 75 },
+	// Dairy and Eggs (5)
+	{ name: 'Fresh Toned Milk', sku: 'DRY-MILK', category: 'Dairy and Eggs', unit: 'litre', cost_price: 54, low_stock_threshold: 15, supplier: 'Milma Dairy Depot', initialStock: 55, shelfLifeDays: 2 },
+	{ name: 'Thick Set Curd', sku: 'DRY-CURD', category: 'Dairy and Eggs', unit: 'kg', cost_price: 72, low_stock_threshold: 8, supplier: 'Milma Dairy Depot', initialStock: 30, shelfLifeDays: 3 },
+	{ name: 'Chicken Eggs', sku: 'DRY-CEGG', category: 'Dairy and Eggs', unit: 'dozen', cost_price: 84, low_stock_threshold: 10, supplier: 'Namakkal Egg Supply', initialStock: 42, shelfLifeDays: 10 },
+	{ name: 'Duck Eggs (Tharavu Mutta)', sku: 'DRY-DEGG', category: 'Dairy and Eggs', unit: 'dozen', cost_price: 132, low_stock_threshold: 4, supplier: 'Kuttanad Duck Farm', initialStock: 15, shelfLifeDays: 10 },
+	{ name: 'Paneer Blocks', sku: 'DRY-PANR', category: 'Dairy and Eggs', unit: 'packet', cost_price: 95, low_stock_threshold: 6, supplier: 'Milma Dairy Depot', initialStock: 24, shelfLifeDays: 5 },
 
-	// Adhesives & Sealants (6)
-	{ name: 'Neutral Silicone Sealant Clear 280ml', sku: 'ADH-SIL280', category: 'Adhesives & Sealants', unit: 'pcs', cost_price: 165, selling_price: 235, low_stock_threshold: 12, supplier: 'Pidilite Traders', initialStock: 45 },
-	{ name: 'Epoxy Metal Putty 100g', sku: 'ADH-EPX100', category: 'Adhesives & Sealants', unit: 'pcs', cost_price: 58, selling_price: 85, low_stock_threshold: 15, supplier: 'Pidilite Traders', initialStock: 55, targetLow: true },
-	{ name: 'Synthetic Wood Glue PVA 1kg', sku: 'ADH-PVA1KG', category: 'Adhesives & Sealants', unit: 'pcs', cost_price: 225, selling_price: 310, low_stock_threshold: 10, supplier: 'Pidilite Traders', initialStock: 36 },
-	{ name: 'Painter Masking Tape 24mm Roll', sku: 'ADH-MSK24', category: 'Adhesives & Sealants', unit: 'pcs', cost_price: 35, selling_price: 55, low_stock_threshold: 25, supplier: '3M Industrial', initialStock: 95 },
-	{ name: 'Heavy Duty Foam Mounting Tape', sku: 'ADH-FMT-M', category: 'Adhesives & Sealants', unit: 'm', cost_price: 28, selling_price: 45, low_stock_threshold: 20, supplier: '3M Industrial', initialStock: 80 },
-	{ name: 'HDPE Waterproof Tarpaulin 3m Width', sku: 'ADH-TRP-M', category: 'Adhesives & Sealants', unit: 'm', cost_price: 140, selling_price: 195, low_stock_threshold: 15, supplier: 'Supreme Polymers', initialStock: 50 }
+	// Beverages (5)
+	{ name: 'CTC Tea Powder', sku: 'BEV-TEA', category: 'Beverages', unit: 'kg', cost_price: 390, low_stock_threshold: 4, supplier: 'Munnar Tea Agency', initialStock: 16, shelfLifeDays: 180, targetLow: true },
+	{ name: 'Roasted Filter Coffee Powder', sku: 'BEV-COFF', category: 'Beverages', unit: 'packet', cost_price: 220, low_stock_threshold: 5, supplier: 'Wayanad Coffee Co.', initialStock: 18, shelfLifeDays: 120 },
+	{ name: 'Cane Sugar', sku: 'BEV-SUGR', category: 'Beverages', unit: 'kg', cost_price: 46, low_stock_threshold: 15, supplier: 'Palayam Provision Co.', initialStock: 55 },
+	{ name: 'Jaggery (Sharkkara)', sku: 'BEV-JAGG', category: 'Beverages', unit: 'kg', cost_price: 78, low_stock_threshold: 8, supplier: 'Marayoor Jaggery Co.', initialStock: 30, shelfLifeDays: 180 },
+	{ name: 'Bottled Drinking Water 1L', sku: 'BEV-WATR', category: 'Beverages', unit: 'pcs', cost_price: 14, low_stock_threshold: 48, supplier: 'Kerala Springs Dist.', initialStock: 180 },
+
+	// Cleaning and Gas (5)
+	{ name: 'Commercial LPG Cylinder (19 kg)', sku: 'GAS-LPG19', category: 'Cleaning and Gas', unit: 'pcs', cost_price: 1780, low_stock_threshold: 3, supplier: 'Indane Commercial Gas', initialStock: 10 },
+	{ name: 'Dishwash Liquid Concentrate', sku: 'CLN-DISH', category: 'Cleaning and Gas', unit: 'litre', cost_price: 145, low_stock_threshold: 5, supplier: 'Kochi Hygiene Supply', initialStock: 20 },
+	{ name: 'Kitchen Degreaser Liquid', sku: 'CLN-DEGR', category: 'Cleaning and Gas', unit: 'ml', cost_price: 0.24, low_stock_threshold: 2000, supplier: 'Kochi Hygiene Supply', initialStock: 6000 },
+	{ name: 'Floor Disinfectant Pine', sku: 'CLN-FLR', category: 'Cleaning and Gas', unit: 'litre', cost_price: 110, low_stock_threshold: 5, supplier: 'Kochi Hygiene Supply', initialStock: 18 },
+	{ name: 'Steel Scrubber Pads', sku: 'CLN-SCRB', category: 'Cleaning and Gas', unit: 'dozen', cost_price: 160, low_stock_threshold: 3, supplier: 'Kochi Hygiene Supply', initialStock: 12 },
+
+	// Packaging (5)
+	{ name: 'Fresh Banana Leaves (Vazhayila)', sku: 'PKG-LEAF', category: 'Packaging', unit: 'pcs', cost_price: 6, low_stock_threshold: 40, supplier: 'Chalai Veg Market', initialStock: 160, shelfLifeDays: 3 },
+	{ name: 'Aluminium Parcel Foil Rolls', sku: 'PKG-FOIL', category: 'Packaging', unit: 'pcs', cost_price: 195, low_stock_threshold: 5, supplier: 'Ernakulam Pack Mart', initialStock: 18 },
+	{ name: '750ml Food Parcel Containers', sku: 'PKG-BOX', category: 'Packaging', unit: 'packet', cost_price: 220, low_stock_threshold: 6, supplier: 'Ernakulam Pack Mart', initialStock: 24 },
+	{ name: 'Paper Carry Bags Medium', sku: 'PKG-BAG', category: 'Packaging', unit: 'packet', cost_price: 140, low_stock_threshold: 5, supplier: 'Ernakulam Pack Mart', initialStock: 20 },
+	{ name: 'Tissue Napkin Packs', sku: 'PKG-NAPK', category: 'Packaging', unit: 'packet', cost_price: 38, low_stock_threshold: 12, supplier: 'Ernakulam Pack Mart', initialStock: 45 }
 ];
 
 function createRng(seed: number) {
@@ -158,7 +172,7 @@ async function ensureDemoUser(
 
 export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 	categories: number;
-	products: number;
+	items: number;
 	movements: number;
 	lowStockCount: number;
 }> {
@@ -170,12 +184,12 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 		throw new Error(`Failed to list auth users: ${listErr.message}`);
 	}
 
-	const [adminId, staffId] = await Promise.all([
-		ensureDemoUser(adminClient, listed.users, DEMO_ADMIN_EMAIL, 'Aarav Mehta (Owner)', 'admin'),
-		ensureDemoUser(adminClient, listed.users, DEMO_STAFF_EMAIL, 'Priya Nair (Staff)', 'staff')
+	const [ownerId, staffId] = await Promise.all([
+		ensureDemoUser(adminClient, listed.users, DEMO_ADMIN_EMAIL, 'Rajan Nair (Owner)', 'admin'),
+		ensureDemoUser(adminClient, listed.users, DEMO_STAFF_EMAIL, 'Lakshmi Kutty (Staff)', 'staff')
 	]);
 
-	// Idempotent wipe: movements -> products -> categories
+	// Idempotent wipe: batches/movements -> products -> categories
 	const { error: delMovErr } = await adminClient
 		.from('stock_movements')
 		.delete()
@@ -186,7 +200,7 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 		.from('products')
 		.delete()
 		.neq('id', '00000000-0000-0000-0000-000000000000');
-	if (delProdErr) throw new Error(`Failed clearing products: ${delProdErr.message}`);
+	if (delProdErr) throw new Error(`Failed clearing items: ${delProdErr.message}`);
 
 	const { error: delCatErr } = await adminClient
 		.from('categories')
@@ -205,41 +219,42 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 
 	const catIdByName = new Map(insertedCats.map((c) => [c.name, c.id]));
 
-	// Insert products with current_stock = 0 (stock will be built strictly via movements)
-	const { data: insertedProducts, error: prodErr } = await adminClient
+	// Insert items with current_stock = 0 (stock + batches built strictly via movements)
+	const { data: insertedItems, error: prodErr } = await adminClient
 		.from('products')
 		.insert(
-			PRODUCTS.map((p) => ({
+			ITEMS.map((p) => ({
 				name: p.name,
 				sku: p.sku,
 				category_id: catIdByName.get(p.category),
 				unit: p.unit,
 				cost_price: p.cost_price,
-				selling_price: p.selling_price,
+				selling_price: 0,
 				low_stock_threshold: p.low_stock_threshold,
 				supplier: p.supplier,
 				is_archived: false
 			}))
 		)
 		.select('id, sku');
-	if (prodErr || !insertedProducts) {
-		throw new Error(`Failed inserting products: ${prodErr?.message}`);
+	if (prodErr || !insertedItems) {
+		throw new Error(`Failed inserting items: ${prodErr?.message}`);
 	}
 
-	const productIdBySku = new Map(insertedProducts.map((p) => [p.sku, p.id]));
+	const itemIdBySku = new Map(insertedItems.map((p) => [p.sku, p.id]));
 	const simStock = new Map<string, number>();
 	const movements: Array<{
 		product_id: string;
 		type: 'in' | 'out';
 		quantity: number;
-		reason: 'purchase' | 'sale' | 'damage' | 'return' | 'adjustment';
+		reason: MovementReason;
+		use_before: string | null;
 		note: string | null;
 		supplier: string | null;
 		created_by: string;
 		created_at: string;
 	}> = [];
 
-	const rand = createRng(20261212);
+	const rand = createRng(20261213);
 	const now = new Date();
 	const dayMs = 24 * 60 * 60 * 1000;
 
@@ -250,71 +265,96 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 		return d.toISOString();
 	};
 
-	// Day -59: initial opening stock purchases for all 50 products
-	for (let i = 0; i < PRODUCTS.length; i++) {
-		const spec = PRODUCTS[i];
-		const productId = productIdBySku.get(spec.sku)!;
+	const useBeforeFromDaysAgo = (daysAgo: number, shelfLifeDays?: number): string | null => {
+		if (!shelfLifeDays) return null;
+		const exp = new Date(
+			Date.UTC(
+				now.getUTCFullYear(),
+				now.getUTCMonth(),
+				now.getUTCDate() - daysAgo + shelfLifeDays
+			)
+		);
+		return exp.toISOString().slice(0, 10);
+	};
+
+	// Day -59: initial opening stock purchases for all 54 items
+	for (let i = 0; i < ITEMS.length; i++) {
+		const spec = ITEMS[i];
+		const productId = itemIdBySku.get(spec.sku)!;
 		movements.push({
 			product_id: productId,
 			type: 'in',
 			quantity: spec.initialStock,
 			reason: 'purchase',
-			note: 'Opening inventory batch',
+			use_before: useBeforeFromDaysAgo(59, spec.shelfLifeDays),
+			note: 'Opening kitchen store stock',
 			supplier: spec.supplier,
-			created_by: adminId,
+			created_by: ownerId,
 			created_at: isoAt(59, 4 + (i % 4), (i * 7) % 60)
 		});
 		simStock.set(spec.sku, spec.initialStock);
 	}
 
-	// Days -57 to -1: 2 months of weekend-heavy sales, occasional damage/returns, and restocks
+	// Days -57 to -1: 2 months of busy weekend-heavy Kerala kitchen usage, wastage/staff food, and perishable restocks
 	for (let daysAgo = 57; daysAgo >= 1; daysAgo--) {
 		const dayDate = new Date(now.getTime() - daysAgo * dayMs);
 		const dow = dayDate.getUTCDay(); // 0=Sun, 6=Sat
 		const isWeekend = dow === 0 || dow === 6;
-		const salesCount = isWeekend ? 5 + Math.floor(rand() * 4) : 2 + Math.floor(rand() * 3);
+		const usageCount = isWeekend ? 6 + Math.floor(rand() * 4) : 3 + Math.floor(rand() * 3);
 
-		for (let s = 0; s < salesCount; s++) {
-			const spec = PRODUCTS[Math.floor(rand() * PRODUCTS.length)];
+		for (let s = 0; s < usageCount; s++) {
+			const spec = ITEMS[Math.floor(rand() * ITEMS.length)];
 			const cur = simStock.get(spec.sku) ?? 0;
 			const minReserve = spec.targetLow ? 0 : Math.ceil(spec.low_stock_threshold * 1.15);
-			const maxSell = cur - minReserve;
-			if (maxSell < 1) continue;
+			const maxUse = cur - minReserve;
+			if (maxUse < 1) continue;
 
 			const baseStep = Math.max(1, Math.round(spec.low_stock_threshold * (isWeekend ? 0.35 : 0.2)));
-			const qty = Math.max(1, Math.min(maxSell, 1 + Math.floor(rand() * baseStep)));
-			const isDamage = rand() < 0.08;
-			const reason = isDamage ? 'damage' : 'sale';
+			const qty = Math.max(1, Math.min(maxUse, 1 + Math.floor(rand() * baseStep)));
+
+			const roll = rand();
+			const reason: MovementReason =
+				roll < 0.08 ? 'wasted' : roll < 0.17 ? 'staff_food' : 'used_in_kitchen';
+			const note =
+				reason === 'wasted'
+					? 'Spoiled / past prime'
+					: reason === 'staff_food'
+						? 'Staff lunch & tea'
+						: isWeekend
+							? 'Weekend meals & parcel rush'
+							: 'Daily kitchen prep';
 
 			movements.push({
-				product_id: productIdBySku.get(spec.sku)!,
+				product_id: itemIdBySku.get(spec.sku)!,
 				type: 'out',
 				quantity: qty,
 				reason,
-				note: isDamage ? 'Damaged in handling' : isWeekend ? 'Weekend counter sale' : 'Counter sale',
+				use_before: null,
+				note,
 				supplier: null,
-				created_by: rand() < 0.75 ? staffId : adminId,
-				created_at: isoAt(daysAgo, 5 + Math.floor(rand() * 11), Math.floor(rand() * 60))
+				created_by: rand() < 0.78 ? staffId : ownerId,
+				created_at: isoAt(daysAgo, 4 + Math.floor(rand() * 12), Math.floor(rand() * 60))
 			});
 			simStock.set(spec.sku, cur - qty);
 		}
 
-		// Periodic restocks every ~10 days for non-targetLow items running near threshold
-		if (daysAgo % 10 === 0 || daysAgo === 3) {
-			for (const spec of PRODUCTS) {
+		// Periodic market restocks for non-targetLow items running near threshold
+		if (daysAgo % 7 === 0 || daysAgo === 3) {
+			for (const spec of ITEMS) {
 				if (spec.targetLow) continue;
 				const cur = simStock.get(spec.sku) ?? 0;
 				if (cur <= spec.low_stock_threshold * 1.6) {
 					const restockQty = Math.max(spec.low_stock_threshold * 2, Math.round(spec.initialStock * 0.6));
 					movements.push({
-						product_id: productIdBySku.get(spec.sku)!,
+						product_id: itemIdBySku.get(spec.sku)!,
 						type: 'in',
 						quantity: restockQty,
 						reason: 'purchase',
-						note: 'Scheduled supplier restock',
+						use_before: useBeforeFromDaysAgo(daysAgo, spec.shelfLifeDays),
+						note: 'Morning market purchase',
 						supplier: spec.supplier,
-						created_by: adminId,
-						created_at: isoAt(daysAgo, 6 + Math.floor(rand() * 4), Math.floor(rand() * 60))
+						created_by: ownerId,
+						created_at: isoAt(daysAgo, 3 + Math.floor(rand() * 4), Math.floor(rand() * 60))
 					});
 					simStock.set(spec.sku, cur + restockQty);
 				}
@@ -322,13 +362,77 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 		}
 	}
 
-	// Ensure today (daysAgo = 0) has fresh activity for Dashboard "Today's stock out" & chart,
-	// and force targetLow items cleanly below their low_stock_threshold (including 1 out-of-stock item).
-	let zeroedFirstLow = false;
-	for (let i = 0; i < PRODUCTS.length; i++) {
-		const spec = PRODUCTS[i];
+	// Ensure fresh recent perishable purchases so "Expiring in 2 days" has realistic open batches
+	const perishableRestocks: Array<{ sku: string; qty: number; expiresInDays: number }> = [
+		{ sku: 'FSH-MATHI', qty: 8, expiresInDays: 1 },
+		{ sku: 'DRY-MILK', qty: 18, expiresInDays: 2 },
+		{ sku: 'DRY-CURD', qty: 10, expiresInDays: 0 },
+		{ sku: 'VEG-CORL', qty: 8, expiresInDays: 2 }
+	];
+	for (let r = 0; r < perishableRestocks.length; r++) {
+		const pSpec = ITEMS.find((x) => x.sku === perishableRestocks[r].sku);
+		if (!pSpec) continue;
+		const expDate = useBeforeFromDaysAgo(0, perishableRestocks[r].expiresInDays);
+		movements.push({
+			product_id: itemIdBySku.get(pSpec.sku)!,
+			type: 'in',
+			quantity: perishableRestocks[r].qty,
+			reason: 'purchase',
+			use_before: expDate,
+			note: 'Fresh kitchen delivery',
+			supplier: pSpec.supplier,
+			created_by: ownerId,
+			created_at: isoAt(1, 3, 15 + r)
+		});
+		simStock.set(pSpec.sku, (simStock.get(pSpec.sku) ?? 0) + perishableRestocks[r].qty);
+	}
+
+	// Realistic evening closing count variances (missing / extra) over recent days for the Variance report
+	const sampleVariances: Array<{
+		sku: string;
+		daysAgo: number;
+		type: 'in' | 'out';
+		qty: number;
+	}> = [
+		{ sku: 'MET-CHCK', daysAgo: 2, type: 'out', qty: 1.5 },
+		{ sku: 'RICE-MATTA', daysAgo: 2, type: 'in', qty: 2 },
+		{ sku: 'VEG-ONION', daysAgo: 2, type: 'in', qty: 1.5 },
+		{ sku: 'MET-BEEF', daysAgo: 1, type: 'out', qty: 1 },
+		{ sku: 'DRY-CEGG', daysAgo: 1, type: 'out', qty: 1 },
+		{ sku: 'OIL-SUNF', daysAgo: 1, type: 'in', qty: 1 },
+		{ sku: 'GRN-APPAM', daysAgo: 0, type: 'out', qty: 1 }
+	];
+	for (let v = 0; v < sampleVariances.length; v++) {
+		const sv = sampleVariances[v];
+		const spec = ITEMS.find((x) => x.sku === sv.sku);
+		if (!spec) continue;
 		const cur = simStock.get(spec.sku) ?? 0;
-		const productId = productIdBySku.get(spec.sku)!;
+		const safeQty =
+			sv.type === 'out'
+				? Math.min(sv.qty, Math.max(0, cur - spec.low_stock_threshold - 1))
+				: sv.qty;
+		if (safeQty <= 0) continue;
+
+		movements.push({
+			product_id: itemIdBySku.get(spec.sku)!,
+			type: sv.type,
+			quantity: safeQty,
+			reason: 'adjustment',
+			use_before: null,
+			note: 'closing count',
+			supplier: null,
+			created_by: staffId,
+			created_at: isoAt(sv.daysAgo, 17, 10 + v)
+		});
+		simStock.set(spec.sku, sv.type === 'in' ? cur + safeQty : cur - safeQty);
+	}
+
+	// Ensure today (daysAgo = 0) has fresh kitchen activity and leave the 6 targetLow items below threshold (1 out of stock)
+	let zeroedFirstLow = false;
+	for (let i = 0; i < ITEMS.length; i++) {
+		const spec = ITEMS[i];
+		const cur = simStock.get(spec.sku) ?? 0;
+		const productId = itemIdBySku.get(spec.sku)!;
 
 		if (spec.targetLow) {
 			const desiredEnd = !zeroedFirstLow
@@ -342,34 +446,35 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 					product_id: productId,
 					type: 'out',
 					quantity: outQty,
-					reason: 'sale',
-					note: 'Contractor bulk order',
+					reason: 'used_in_kitchen',
+					use_before: null,
+					note: 'Sadya & lunch kitchen prep',
 					supplier: null,
 					created_by: staffId,
-					created_at: isoAt(i % 2, 7 + (i % 4), 15 + i)
+					created_at: isoAt(i % 2, 5 + (i % 4), 10 + i)
 				});
 				simStock.set(spec.sku, desiredEnd);
 			}
 		} else if (i < 4) {
-			// Record a few normal today sales on well-stocked items
 			const outQty = Math.max(1, Math.min(cur - spec.low_stock_threshold - 2, 3));
 			if (outQty >= 1) {
 				movements.push({
 					product_id: productId,
 					type: 'out',
 					quantity: outQty,
-					reason: 'sale',
-					note: 'Morning counter sale',
+					reason: 'used_in_kitchen',
+					use_before: null,
+					note: 'Breakfast & morning prep',
 					supplier: null,
 					created_by: staffId,
-					created_at: isoAt(0, 5 + i, 20)
+					created_at: isoAt(0, 4 + i, 20)
 				});
 				simStock.set(spec.sku, cur - outQty);
 			}
 		}
 	}
 
-	// Sort chronologically so sequential execution never hits transient negative stock
+	// Sort chronologically so sequential FEFO batch execution never hits transient negative stock
 	movements.sort((a, b) => a.created_at.localeCompare(b.created_at));
 
 	const { data: insertedCount, error: batchErr } = await adminClient.rpc(
@@ -380,13 +485,13 @@ export async function runDemoSeed(adminClient: SupabaseClient): Promise<{
 		throw new Error(`Failed seeding stock movements: ${batchErr.message}`);
 	}
 
-	const lowStockCount = PRODUCTS.filter(
+	const lowStockCount = ITEMS.filter(
 		(p) => (simStock.get(p.sku) ?? 0) <= p.low_stock_threshold
 	).length;
 
 	return {
 		categories: insertedCats.length,
-		products: insertedProducts.length,
+		items: insertedItems.length,
 		movements: Number(insertedCount ?? movements.length),
 		lowStockCount
 	};

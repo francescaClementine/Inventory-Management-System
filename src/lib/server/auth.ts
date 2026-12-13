@@ -47,7 +47,7 @@ export async function requireAuth(event: RequestEvent): Promise<AuthContext> {
 export async function requireAdmin(event: RequestEvent): Promise<AuthContext> {
 	const ctx = await requireAuth(event);
 	if (!ctx.isAdmin) {
-		error(403, 'Admin access required.');
+		error(403, 'Owner access required.');
 	}
 	return ctx;
 }

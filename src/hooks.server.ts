@@ -30,7 +30,11 @@ function isProtectedPath(pathname: string): boolean {
 export const handle: Handle = async ({ event, resolve }) => {
 	const { pathname } = event.url;
 	const needsAuthCheck =
-		pathname === '/' || pathname === '/login' || pathname === '/logout' || isProtectedPath(pathname);
+		pathname === '/' ||
+		pathname === '/login' ||
+		pathname === '/logout' ||
+		pathname === '/api/language' ||
+		isProtectedPath(pathname);
 
 	const supabase = createSupabaseServerClient(event.cookies);
 	event.locals.supabase = supabase;
@@ -76,9 +80,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	if (isAdminOnlyPath(pathname) && event.locals.profile?.role !== 'admin') {
 		if (pathname.startsWith('/api/')) {
-			return json({ error: 'Admin access required' }, { status: 403 });
+			return json({ error: 'Owner access required' }, { status: 403 });
 		}
-		error(403, 'Admin access required.');
+		error(403, 'Owner access required.');
 	}
 
 	return resolve(event);

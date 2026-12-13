@@ -1,6 +1,15 @@
 import { z } from 'zod';
 
-export const PRODUCT_UNITS = ['pcs', 'kg', 'm'] as const;
+export const PRODUCT_UNITS = [
+	'kg',
+	'g',
+	'litre',
+	'ml',
+	'pcs',
+	'dozen',
+	'packet',
+	'bunch'
+] as const;
 export type ProductUnit = (typeof PRODUCT_UNITS)[number];
 
 const nonNegativeNumber = (label: string) =>
@@ -13,13 +22,11 @@ const nonNegativeNumber = (label: string) =>
 	);
 
 export const productSchema = z.object({
-	name: z.string().trim().min(1, 'Name is required').max(200, 'Name is too long'),
-	sku: z.string().trim().min(1, 'SKU is required').max(100, 'SKU is too long'),
+	name: z.string().trim().min(1, 'Item name is required').max(200, 'Item name is too long'),
 	category_id: z.string().uuid('Please select a category'),
-	unit: z.enum(PRODUCT_UNITS, { error: 'Unit must be pcs, kg, or m' }),
-	cost_price: nonNegativeNumber('Cost price'),
-	selling_price: nonNegativeNumber('Selling price'),
-	low_stock_threshold: nonNegativeNumber('Low-stock threshold'),
+	unit: z.enum(PRODUCT_UNITS, { error: 'Please select a valid unit' }),
+	cost_price: nonNegativeNumber('Price paid per unit'),
+	low_stock_threshold: nonNegativeNumber('Low-stock alert level'),
 	supplier: z
 		.string()
 		.trim()

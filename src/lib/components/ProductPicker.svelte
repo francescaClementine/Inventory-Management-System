@@ -1,4 +1,8 @@
 <script lang="ts">
+	import Search from '@lucide/svelte/icons/search';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
+	import { formatCategoryName, formatUnit, friendlyError } from '#lib/i18n';
+	import { localeState, tr } from '#lib/locale.svelte';
 	import type { ActiveProductOption } from '#lib/server/stock';
 
 	let {
@@ -22,10 +26,15 @@
 
 	const filteredProducts = $derived.by(() => {
 		const q = query.trim().toLowerCase();
-		if (!q) return products.slice(0, 50);
+		if (!q) return products.slice(0, 60);
 		return products
-			.filter((p) => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))
-			.slice(0, 50);
+			.filter((p) => {
+				const enName = p.name.toLowerCase();
+				const catEn = (p.category?.name ?? '').toLowerCase();
+				const catMl = formatCategoryName(p.category?.name, 'ml').toLowerCase();
+				return enName.includes(q) || catEn.includes(q) || catMl.includes(q);
+			})
+			.slice(0, 60);
 	});
 
 	function chooseProduct(product: ActiveProductOption) {
@@ -47,17 +56,28 @@
 
 	{#if selectedProduct && !dropdownOpen}
 		<div
-			class="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-navy bg-cream/70 p-3.5"
+			class="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-navy bg-cream/80 p-3.5"
 		>
-			<div class="min-w-0 flex-1">
-				<p class="truncate text-base font-semibold text-ink">{selectedProduct.name}</p>
-				<p class="font-mono text-xs text-ink-muted">{selectedProduct.sku}</p>
+			<div class="flex min-w-0 flex-1 items-center gap-3">
+				<span
+					class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-navy ring-1 ring-border-warm"
+				>
+					<CategoryIcon category={selectedProduct.category?.name} class="h-5 w-5" />
+				</span>
+				<div class="min-w-0">
+					<p class="truncate text-base font-bold text-ink">{selectedProduct.name}</p>
+					{#if selectedProduct.category?.name}
+						<p class="text-xs font-medium text-ink-muted">
+							{formatCategoryName(selectedProduct.category.name, localeState.current)}
+						</p>
+					{/if}
+				</div>
 			</div>
 
 			<div class="flex items-center gap-3">
 				<div class="text-right">
-					<span class="block text-[11px] font-medium uppercase tracking-wide text-ink-muted">
-						Current stock
+					<span class="block text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+						{tr('inStoreLabel')}
 					</span>
 					<span
 						class="text-base font-bold tabular-nums {Number(selectedProduct.current_stock) <= 0
@@ -66,57 +86,74 @@
 								? 'text-mustard-ink'
 								: 'text-sage-ink'}"
 					>
-						{selectedProduct.current_stock} {selectedProduct.unit}
+						{selectedProduct.current_stock} {formatUnit(selectedProduct.unit, localeState.current)}
 					</span>
 				</div>
 
 				<button
 					type="button"
 					onclick={clearSelection}
-					class="min-h-[44px] rounded-lg border border-border-input bg-surface px-3.5 py-2 text-sm font-medium text-navy hover:bg-cream-dark"
+					class="min-h-[48px] rounded-xl border-2 border-border-input bg-surface px-4 py-2 text-sm font-semibold text-navy hover:bg-cream-dark"
 				>
-					Change
+					{tr('changeBtn')}
 				</button>
 			</div>
 		</div>
 	{:else}
 		<div class="relative">
-			<input
-				type="search"
-				aria-label="Search product by name or SKU"
-				bind:value={query}
-				onfocus={() => (dropdownOpen = true)}
-				onkeydown={(e) => {
-					if (e.key === 'Escape') dropdownOpen = false;
-				}}
-				placeholder="Search product by name or SKU..."
-				autocomplete="off"
-				class="min-h-[48px] w-full rounded-xl border border-border-input bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-navy focus:outline-none"
-			/>
+			<div class="relative">
+				<Search
+					class="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink-muted"
+					aria-hidden="true"
+				/>
+				<input
+					type="search"
+					aria-label={tr('tapToSearchItem')}
+					bind:value={query}
+					onfocus={() => (dropdownOpen = true)}
+					onkeydown={(e) => {
+						if (e.key === 'Escape') dropdownOpen = false;
+					}}
+					placeholder={tr('tapToSearchItem')}
+					autocomplete="off"
+					class="min-h-[54px] w-full rounded-xl border-2 border-border-input bg-surface py-3 pr-4 pl-11 text-base font-medium text-ink placeholder:text-ink-muted/80 focus:border-navy focus:outline-none"
+				/>
+			</div>
 
 			{#if dropdownOpen || !selectedId}
 				<div
-					class="mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border-warm bg-surface shadow-sm"
+					class="mt-2 max-h-72 overflow-y-auto rounded-xl border-2 border-border-warm bg-surface shadow-sm"
 				>
 					{#if filteredProducts.length === 0}
-						<p class="p-4 text-center text-sm text-ink-muted">
-							{products.length === 0 ? 'No active products available.' : 'No matching products.'}
+						<p class="p-5 text-center text-sm font-medium text-ink-muted">
+							{products.length === 0 ? tr('noActiveItemsTitle') : tr('noMatchingItems')}
 						</p>
 					{:else}
-						<ul class="divide-y divide-border-warm/70">
+						<ul class="divide-y divide-border-warm">
 							{#each filteredProducts as product (product.id)}
 								<li>
 									<button
 										type="button"
 										onclick={() => chooseProduct(product)}
-										class="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-cream active:bg-cream-dark"
+										class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-cream active:bg-cream-dark"
 									>
-										<div class="min-w-0 flex-1">
-											<p class="truncate text-sm font-medium text-ink">{product.name}</p>
-											<p class="font-mono text-xs text-ink-muted">{product.sku}</p>
+										<div class="flex min-w-0 flex-1 items-center gap-3">
+											<span
+												class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cream text-navy"
+											>
+												<CategoryIcon category={product.category?.name} class="h-4 w-4" />
+											</span>
+											<div class="min-w-0">
+												<p class="truncate text-base font-semibold text-ink">{product.name}</p>
+												{#if product.category?.name}
+													<p class="truncate text-xs text-ink-muted">
+														{formatCategoryName(product.category.name, localeState.current)}
+													</p>
+												{/if}
+											</div>
 										</div>
 										<span
-											class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums {Number(
+											class="shrink-0 rounded-full px-3 py-1 text-xs font-bold tabular-nums {Number(
 												product.current_stock
 											) <= 0
 												? 'bg-terracotta text-surface'
@@ -124,7 +161,7 @@
 													? 'bg-mustard text-ink'
 													: 'bg-sage-tint text-sage-ink'}"
 										>
-											{product.current_stock} {product.unit}
+											{product.current_stock} {formatUnit(product.unit, localeState.current)}
 										</span>
 									</button>
 								</li>
@@ -137,6 +174,6 @@
 	{/if}
 
 	{#if error}
-		<p class="text-xs font-medium text-terracotta-ink">{error}</p>
+		<p class="text-xs font-semibold text-terracotta-ink">{friendlyError(error, localeState.current)}</p>
 	{/if}
 </div>

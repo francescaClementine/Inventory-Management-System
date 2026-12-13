@@ -114,7 +114,7 @@ export const actions: Actions = {
 
 		if ((count ?? 0) > 0) {
 			return fail(400, {
-				actionError: `Cannot delete category because ${count} ${count === 1 ? 'product uses' : 'products use'} it.`
+				actionError: `Cannot delete category because ${count} ${count === 1 ? 'item uses' : 'items use'} it.`
 			});
 		}
 
@@ -123,7 +123,7 @@ export const actions: Actions = {
 		if (error) {
 			const msg =
 				error.code === '23503'
-					? 'Cannot delete category while products still reference it.'
+					? 'Cannot delete category while items still use it.'
 					: error.message;
 			return fail(400, { actionError: msg });
 		}

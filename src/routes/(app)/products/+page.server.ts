@@ -36,7 +36,7 @@ export const load: PageServerLoad = async (event) => {
 	if (q) {
 		const safeTerm = q.replace(/[,()%]/g, ' ').trim();
 		if (safeTerm) {
-			query = query.or(`name.ilike.%${safeTerm}%,sku.ilike.%${safeTerm}%`);
+			query = query.ilike('name', `%${safeTerm}%`);
 		}
 	}
 
@@ -46,7 +46,7 @@ export const load: PageServerLoad = async (event) => {
 	]);
 
 	if (productsError) {
-		throw new Error(`Failed to load products: ${productsError.message}`);
+		throw new Error(`Failed to load items: ${productsError.message}`);
 	}
 
 	const totalCount = count ?? 0;
@@ -75,7 +75,7 @@ export const actions: Actions = {
 		const parsed = idSchema.safeParse({ id: formData.get('id') });
 
 		if (!parsed.success) {
-			return fail(400, { actionError: 'Invalid product ID.' });
+			return fail(400, { actionError: 'Invalid item ID.' });
 		}
 
 		const { error } = await supabase
@@ -95,7 +95,7 @@ export const actions: Actions = {
 		const parsed = idSchema.safeParse({ id: formData.get('id') });
 
 		if (!parsed.success) {
-			return fail(400, { actionError: 'Invalid product ID.' });
+			return fail(400, { actionError: 'Invalid item ID.' });
 		}
 
 		const { error } = await supabase

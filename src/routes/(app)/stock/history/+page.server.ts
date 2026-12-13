@@ -20,7 +20,7 @@ export const load: PageServerLoad = async (event) => {
 	let query = supabase
 		.from('stock_movements')
 		.select(
-			'id, product_id, type, quantity, reason, note, supplier, created_by, created_at, product:products(id, name, sku, unit), actor:profiles(*)',
+			'id, product_id, type, quantity, reason, use_before, note, supplier, created_by, created_at, product:products(id, name, unit, category:categories(name)), actor:profiles(*)',
 			{ count: 'exact' }
 		)
 		.order('created_at', { ascending: false })

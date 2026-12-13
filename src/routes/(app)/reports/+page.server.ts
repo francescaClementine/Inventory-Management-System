@@ -6,6 +6,8 @@ import {
 	getLowStockReport,
 	getMovementsReport,
 	getTopMovingItems,
+	getVarianceReport,
+	getWastageReport,
 	parseReportFilters
 } from '#lib/server/reports';
 
@@ -22,7 +24,9 @@ export const load: PageServerLoad = async (event) => {
 			lowStockRows,
 			currentStock: null,
 			movementsReport: null,
-			topMoving: []
+			topMoving: [],
+			wastageReport: null,
+			varianceReport: null
 		};
 	}
 
@@ -39,7 +43,45 @@ export const load: PageServerLoad = async (event) => {
 			lowStockRows: [],
 			currentStock: null,
 			movementsReport,
-			topMoving
+			topMoving,
+			wastageReport: null,
+			varianceReport: null
+		};
+	}
+
+	if (filters.tab === 'wastage') {
+		const [categories, wastageReport] = await Promise.all([
+			getCategories(supabase),
+			getWastageReport(supabase, isAdmin, filters)
+		]);
+		return {
+			filters,
+			categories,
+			isAdmin,
+			lowStockRows: [],
+			currentStock: null,
+			movementsReport: null,
+			topMoving: [],
+			wastageReport,
+			varianceReport: null
+		};
+	}
+
+	if (filters.tab === 'variance') {
+		const [categories, varianceReport] = await Promise.all([
+			getCategories(supabase),
+			getVarianceReport(supabase, isAdmin, filters)
+		]);
+		return {
+			filters,
+			categories,
+			isAdmin,
+			lowStockRows: [],
+			currentStock: null,
+			movementsReport: null,
+			topMoving: [],
+			wastageReport: null,
+			varianceReport
 		};
 	}
 
@@ -54,6 +96,8 @@ export const load: PageServerLoad = async (event) => {
 		lowStockRows: [],
 		currentStock,
 		movementsReport: null,
-		topMoving: []
+		topMoving: [],
+		wastageReport: null,
+		varianceReport: null
 	};
 };

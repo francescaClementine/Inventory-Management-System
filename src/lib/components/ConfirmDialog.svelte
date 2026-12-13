@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { tr } from '#lib/locale.svelte';
+
 	let {
 		open = $bindable(false),
 		title,
@@ -26,7 +28,7 @@
 
 {#if open}
 	<div
-		class="fixed inset-0 z-50 flex items-center justify-center bg-navy/45 p-4 backdrop-blur-[1px]"
+		class="fixed inset-0 z-50 flex items-center justify-center bg-navy/55 p-4 backdrop-blur-[1px]"
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby="confirm-dialog-title"
@@ -36,25 +38,25 @@
 			if (e.target === e.currentTarget && !pending) open = false;
 		}}
 	>
-		<div class="w-full max-w-md rounded-xl border border-border-warm bg-surface p-5 shadow-lg">
-			<h2 id="confirm-dialog-title" class="text-base font-semibold text-ink">{title}</h2>
+		<div class="w-full max-w-md rounded-2xl border-2 border-border-warm bg-surface p-5 shadow-lg">
+			<h2 id="confirm-dialog-title" class="text-lg font-bold text-ink">{title}</h2>
 			<p class="mt-2 text-sm leading-relaxed text-ink-muted">{description}</p>
-			<div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+			<div class="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
 				<button
 					type="button"
 					disabled={pending}
 					onclick={() => (open = false)}
-					class="min-h-[44px] rounded-lg border border-border-input bg-surface px-4 py-2 text-sm font-medium text-ink hover:bg-cream-dark disabled:opacity-50"
+					class="min-h-[48px] rounded-xl border-2 border-border-input bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-cream-dark disabled:opacity-50"
 				>
-					Cancel
+					{tr('cancel')}
 				</button>
 				<button
 					type="button"
 					disabled={pending}
 					onclick={onConfirm}
-					class="min-h-[44px] rounded-lg bg-terracotta px-4 py-2 text-sm font-semibold text-surface hover:bg-terracotta-hover disabled:opacity-60"
+					class="min-h-[48px] rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface hover:bg-terracotta-hover disabled:opacity-60"
 				>
-					{pending ? 'Working...' : confirmLabel}
+					{pending ? tr('working') : confirmLabel}
 				</button>
 			</div>
 		</div>

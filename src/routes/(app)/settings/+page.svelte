@@ -1,6 +1,9 @@
 <script lang="ts">
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import LanguageToggle from '#lib/components/LanguageToggle.svelte';
 	import Toast from '#lib/components/Toast.svelte';
+	import { friendlyError } from '#lib/i18n';
+	import { localeState, tr } from '#lib/locale.svelte';
 
 	let dialogOpen = $state(false);
 	let resetting = $state(false);
@@ -18,7 +21,7 @@
 			const data = (await res.json()) as {
 				ok?: boolean;
 				error?: string;
-				summary?: { products: number; movements: number; lowStockCount: number };
+				summary?: { items: number; movements: number; lowStockCount: number };
 			};
 
 			if (!res.ok || !data.ok) {
@@ -26,8 +29,8 @@
 			} else {
 				const s = data.summary;
 				toastMessage = s
-					? `Demo reset: ${s.products} products, ${s.movements} movements, ${s.lowStockCount} low-stock alerts.`
-					: 'Demo data reset complete.';
+					? `${s.items} ${tr('itemPlural')}, ${s.movements} ${tr('entryPlural')}, ${s.lowStockCount} ${tr('lowStockItems')}.`
+					: tr('resetDemoTitle');
 			}
 		} catch (err) {
 			errorMessage = err instanceof Error ? err.message : 'Network error resetting demo data.';
@@ -39,48 +42,48 @@
 </script>
 
 <div class="mx-auto max-w-2xl space-y-6">
-	<div>
-		<h1 class="text-2xl font-bold tracking-tight text-navy">Settings</h1>
-		<p class="text-sm text-ink-muted">Admin configuration and demo management.</p>
+	<div class="flex flex-wrap items-center justify-between gap-3">
+		<div>
+			<h1 class="text-2xl font-bold tracking-tight text-navy">{tr('settingsTitle')}</h1>
+			<p class="text-sm font-medium text-ink-muted">{tr('settingsSub')}</p>
+		</div>
+		<LanguageToggle variant="light" />
 	</div>
 
 	{#if errorMessage}
-		<div class="rounded-xl border border-terracotta/40 bg-terracotta-tint px-4 py-3 text-sm text-terracotta-ink">
-			{errorMessage}
+		<div class="rounded-xl border-2 border-terracotta/50 bg-terracotta-tint px-4 py-3 text-sm font-semibold text-terracotta-ink">
+			{friendlyError(errorMessage, localeState.current)}
 		</div>
 	{/if}
 
 	<section class="rounded-2xl border border-border-warm bg-surface p-5 shadow-xs">
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<div>
-				<h2 class="text-base font-semibold text-navy">Product categories</h2>
-				<p class="text-sm text-ink-muted">Add, rename, or remove hardware categories.</p>
+				<h2 class="text-base font-bold text-navy">{tr('itemCategoriesTitle')}</h2>
+				<p class="text-sm text-ink-muted">{tr('itemCategoriesSub')}</p>
 			</div>
 			<a
 				href="/settings/categories"
-				class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border-input bg-surface px-4 py-2 text-sm font-medium text-navy hover:bg-cream-dark"
+				class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-border-input bg-surface px-4 py-2 text-sm font-bold text-navy hover:bg-cream-dark"
 			>
-				Manage categories
+				{tr('manageCategories')}
 			</a>
 		</div>
 	</section>
 
-	<section class="rounded-2xl border border-terracotta/40 bg-surface p-5 shadow-xs">
+	<section class="rounded-2xl border-2 border-terracotta/45 bg-surface p-5 shadow-xs">
 		<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 			<div>
-				<h2 class="text-base font-semibold text-ink">Reset demo data</h2>
-				<p class="mt-0.5 text-sm text-ink-muted">
-					Wipes current products, categories, and movements and restores the 48-item hardware shop
-					dataset with 2 months of movement history and low-stock alerts.
-				</p>
+				<h2 class="text-base font-bold text-ink">{tr('resetDemoTitle')}</h2>
+				<p class="mt-0.5 text-sm text-ink-muted">{tr('resetDemoDesc')}</p>
 			</div>
 			<button
 				type="button"
 				disabled={resetting}
 				onclick={() => (dialogOpen = true)}
-				class="min-h-[44px] shrink-0 rounded-xl bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface hover:bg-terracotta-hover disabled:opacity-60"
+				class="min-h-[48px] shrink-0 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-bold text-surface hover:bg-terracotta-hover disabled:opacity-60"
 			>
-				{resetting ? 'Resetting...' : 'Reset demo data'}
+				{resetting ? tr('resettingDemo') : tr('resetDemoBtn')}
 			</button>
 		</div>
 	</section>
@@ -88,9 +91,9 @@
 
 <ConfirmDialog
 	bind:open={dialogOpen}
-	title="Reset all demo data?"
-	description="This will replace all existing categories, products, and stock movements with the fresh hardware demo dataset. Demo logins will remain active."
-	confirmLabel="Reset demo data"
+	title={tr('resetConfirmTitle')}
+	description={tr('resetConfirmDesc')}
+	confirmLabel={tr('resetDemoBtn')}
 	pending={resetting}
 	onConfirm={handleResetDemo}
 />

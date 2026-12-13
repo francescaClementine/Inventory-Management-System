@@ -18,11 +18,11 @@ export const load: PageServerLoad = async (event) => {
 	]);
 
 	if (productError) {
-		throw new Error(`Failed to load product: ${productError.message}`);
+		throw new Error(`Failed to load item: ${productError.message}`);
 	}
 
 	if (!product) {
-		error(404, 'Product not found');
+		error(404, 'Item not found');
 	}
 
 	return {
@@ -39,7 +39,7 @@ export const actions: Actions = {
 
 		if (!parsed.values || parsed.fieldErrors) {
 			return fail(400, {
-				error: 'Please fix the highlighted fields.',
+				error: 'Please check the highlighted fields.',
 				fieldErrors: parsed.fieldErrors,
 				values: parsed.raw
 			});
@@ -47,11 +47,9 @@ export const actions: Actions = {
 
 		const updatePayload: Record<string, unknown> = {
 			name: parsed.values.name,
-			sku: parsed.values.sku,
 			category_id: parsed.values.category_id,
 			unit: parsed.values.unit,
 			cost_price: parsed.values.cost_price,
-			selling_price: parsed.values.selling_price,
 			low_stock_threshold: parsed.values.low_stock_threshold,
 			supplier: parsed.values.supplier
 		};
@@ -59,7 +57,11 @@ export const actions: Actions = {
 		if (parsed.removeImage) {
 			updatePayload.image_url = null;
 		} else if (parsed.imageFile) {
-			const uploaded = await uploadProductImage(supabase, parsed.imageFile, parsed.values.sku);
+			const uploaded = await uploadProductImage(
+				supabase,
+				parsed.imageFile,
+				parsed.values.name
+			);
 			if (uploaded.error) {
 				return fail(400, {
 					error: uploaded.error,

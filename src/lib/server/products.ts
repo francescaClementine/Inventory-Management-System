@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { productSchema, type ProductFormValues } from '#lib/schemas/product';
+import { productSchema, type ProductFormValues, type ProductUnit } from '#lib/schemas/product';
 
 export interface CategoryItem {
 	id: string;
@@ -10,9 +10,9 @@ export interface CategoryItem {
 export interface ProductRecord {
 	id: string;
 	name: string;
-	sku: string;
+	sku: string | null;
 	category_id: string;
-	unit: 'pcs' | 'kg' | 'm';
+	unit: ProductUnit;
 	cost_price: number;
 	selling_price: number;
 	current_stock: number;
@@ -42,14 +42,19 @@ export async function getCategories(supabase: SupabaseClient): Promise<CategoryI
 	return data ?? [];
 }
 
+export function generateAutoSku(name: string): string {
+	const clean = name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+	const prefix = (clean || 'ITEM').slice(0, 4);
+	const suffix = crypto.randomUUID().replace(/-/g, '').slice(0, 6).toUpperCase();
+	return `${prefix}-${suffix}`;
+}
+
 export function extractRawProductFields(formData: FormData) {
 	return {
 		name: String(formData.get('name') ?? ''),
-		sku: String(formData.get('sku') ?? ''),
 		category_id: String(formData.get('category_id') ?? ''),
 		unit: String(formData.get('unit') ?? ''),
 		cost_price: String(formData.get('cost_price') ?? ''),
-		selling_price: String(formData.get('selling_price') ?? ''),
 		low_stock_threshold: String(formData.get('low_stock_threshold') ?? ''),
 		supplier: String(formData.get('supplier') ?? '')
 	};
@@ -79,9 +84,9 @@ export function validateProductFormData(formData: FormData): {
 	let imageFile: File | null = null;
 	if (maybeFile instanceof File && maybeFile.size > 0) {
 		if (!maybeFile.type.startsWith('image/')) {
-			fieldErrors.image = 'File must be an image';
+			fieldErrors.image = 'File must be a photo/image';
 		} else if (maybeFile.size > MAX_IMAGE_BYTES) {
-			fieldErrors.image = 'Image must be 5 MB or smaller';
+			fieldErrors.image = 'Photo must be 5 MB or smaller';
 		} else {
 			imageFile = maybeFile;
 		}
@@ -104,11 +109,11 @@ export function validateProductFormData(formData: FormData): {
 export async function uploadProductImage(
 	supabase: SupabaseClient,
 	file: File,
-	sku: string
+	labelOrSku: string
 ): Promise<{ url?: string; error?: string }> {
-	const safeSku = sku.toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+	const safeSlug = labelOrSku.toLowerCase().replace(/[^a-z0-9-_]/g, '-') || 'item';
 	const ext = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-	const filePath = `${safeSku}-${Date.now()}.${ext}`;
+	const filePath = `${safeSlug}-${Date.now()}.${ext}`;
 
 	const { error: uploadError } = await supabase.storage
 		.from(BUCKET_NAME)
@@ -118,7 +123,7 @@ export async function uploadProductImage(
 		});
 
 	if (uploadError) {
-		return { error: `Image upload failed: ${uploadError.message}` };
+		return { error: `Photo upload failed: ${uploadError.message}` };
 	}
 
 	const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(filePath);
@@ -130,10 +135,7 @@ export function mapProductDbError(err: { code?: string; message?: string }): {
 	formError?: string;
 } {
 	if (err.code === '23505') {
-		return {
-			fieldErrors: { sku: 'A product with this SKU already exists.' },
-			formError: 'SKU must be unique.'
-		};
+		return { formError: 'Could not save item due to a duplicate conflict. Please try again.' };
 	}
-	return { formError: err.message ?? 'Could not save product.' };
+	return { formError: err.message ?? 'Could not save item.' };
 }

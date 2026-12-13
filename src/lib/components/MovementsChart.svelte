@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Chart from 'chart.js/auto';
+	import { tr } from '#lib/locale.svelte';
 
 	export interface DailyMovementPoint {
 		day: string;
@@ -27,6 +28,8 @@
 		const labels = days.map((d) => formatDayLabel(d.day));
 		const inData = days.map((d) => Number(d.stock_in));
 		const outData = days.map((d) => Number(d.stock_out));
+		const inLabel = tr('chartIn');
+		const outLabel = tr('chartOut');
 
 		const chart = new Chart(canvas, {
 			type: 'bar',
@@ -34,16 +37,16 @@
 				labels,
 				datasets: [
 					{
-						label: 'Stock In',
+						label: inLabel,
 						data: inData,
-						backgroundColor: 'rgba(79, 127, 91, 0.92)',
+						backgroundColor: '#3a6b47',
 						borderRadius: 4,
 						maxBarThickness: 28
 					},
 					{
-						label: 'Stock Out',
+						label: outLabel,
 						data: outData,
-						backgroundColor: 'rgba(200, 75, 49, 0.92)',
+						backgroundColor: '#b83d24',
 						borderRadius: 4,
 						maxBarThickness: 28
 					}
@@ -61,7 +64,7 @@
 						position: 'top',
 						align: 'end',
 						labels: {
-							color: '#1f2933',
+							color: '#111827',
 							boxWidth: 12,
 							usePointStyle: true,
 							pointStyle: 'circle'
@@ -71,7 +74,7 @@
 				scales: {
 					x: {
 						ticks: {
-							color: '#52606d'
+							color: '#3e4c59'
 						},
 						grid: {
 							display: false
@@ -80,11 +83,11 @@
 					y: {
 						beginAtZero: true,
 						ticks: {
-							color: '#52606d',
+							color: '#3e4c59',
 							precision: 0
 						},
 						grid: {
-							color: '#e2dac6'
+							color: '#d4c8ae'
 						}
 					}
 				}

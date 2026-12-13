@@ -16,8 +16,8 @@ const adminClient = createClient(url, serviceRoleKey, {
 	}
 });
 
-console.log('Seeding hardware shop demo data...');
+console.log('Seeding Kerala restaurant demo data...');
 const result = await runDemoSeed(adminClient);
 console.log('Seed complete:', result);
-console.log(`Demo Admin: ${DEMO_ADMIN_EMAIL} / ${DEMO_PASSWORD}`);
+console.log(`Demo Owner: ${DEMO_ADMIN_EMAIL} / ${DEMO_PASSWORD}`);
 console.log(`Demo Staff: ${DEMO_STAFF_EMAIL} / ${DEMO_PASSWORD}`);

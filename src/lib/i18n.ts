@@ -64,19 +64,8 @@ const translations = {
 		password: 'Password',
 		signIn: 'Sign in',
 		signingIn: 'Signing in...',
-		quickDemoLogin: 'Quick Demo Login',
-		ownerDemo: 'Owner Demo',
-		staffDemo: 'Staff Demo',
-		ownerDemoFilled: 'Owner demo details filled — tap Sign in above.',
-		staffDemoFilled: 'Staff demo details filled — tap Sign in above.',
 
 		// Dashboard
-		welcomeTitle: 'Welcome to Kerala Kitchen Stock',
-		welcomeBodyOwner:
-			'Use the 3 big buttons below to record stock coming in, kitchen usage, or check what to buy. You can reset demo data anytime in Settings.',
-		welcomeBodyStaff:
-			'Use the 3 big buttons below to add purchases, record kitchen usage, or see what items need buying.',
-		gotIt: 'Got it',
 		btnStockCameIn: 'Stock came in',
 		btnStockCameInSub: 'Bought or delivered to store',
 		btnUsedWasted: 'Used / wasted',
@@ -344,17 +333,9 @@ const translations = {
 
 		// Settings & Categories
 		settingsTitle: 'Settings',
-		settingsSub: 'Owner controls, categories, and demo data reset.',
+		settingsSub: 'Owner controls and kitchen item categories.',
 		itemCategoriesTitle: 'Item categories',
 		itemCategoriesSub: 'Add, rename, or remove kitchen categories.',
-		resetDemoTitle: 'Reset demo data',
-		resetDemoDesc:
-			'Replaces current items, categories, and history with the 54-item Kerala restaurant sample data.',
-		resetDemoBtn: 'Reset demo data',
-		resettingDemo: 'Resetting...',
-		resetConfirmTitle: 'Reset demo data?',
-		resetConfirmDesc:
-			'All current items and history will be replaced with the fresh Kerala restaurant demo dataset. Logins stay active.',
 		categoriesTitle: 'Categories',
 		categoriesSub: 'Organise items with clear icons and groups.',
 		addCategoryLabel: 'Add category',

@@ -2,7 +2,6 @@ import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { Actions, PageServerLoad } from './$types';
 import { createSupabaseServerClient } from '#lib/server/supabase';
-import { DEMO_ADMIN_EMAIL, DEMO_PASSWORD, DEMO_STAFF_EMAIL } from '#lib/server/seedDemo';
 
 const loginSchema = z.object({
 	email: z.string().trim().email('Enter a valid email address'),
@@ -13,13 +12,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	if (locals.user) {
 		redirect(303, '/dashboard');
 	}
-	return {
-		demo: {
-			adminEmail: DEMO_ADMIN_EMAIL,
-			staffEmail: DEMO_STAFF_EMAIL,
-			password: DEMO_PASSWORD
-		}
-	};
+	return {};
 };
 
 export const actions: Actions = {
